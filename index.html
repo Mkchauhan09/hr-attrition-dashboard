@@ -1,597 +1,320 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>SmartHR</title>
-<meta name="claude:search" content="SmartHR is a demonstration HR management dashboard branded for Josh Technology Group, an IT company in Gurugram. Switch between HR admin, manager and employee roles to explore employee records, recruitment pipeline, digital onboarding, attendance, leave approvals, payroll summaries in rupees, performance, benefits, analytics and an implementation roadmap. Looks like an enterprise HRMS or HRIS with a clean teal and slate interface and a mobile employee portal.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHR | People & Workforce Platform</title>
 <style>
-/* Layout concept: persistent left rail + sticky top bar; role-aware pages; phone width swaps rail for drawer + bottom tab bar. */
+:root{--navy:#101d3a;--navy2:#17294d;--blue:#3867f5;--blue2:#eaf0ff;--ink:#17233b;--muted:#7b879d;--line:#e8edf5;--bg:#f5f7fb;--white:#fff;--green:#16a477;--amber:#e69a27;--red:#e05d68;--shadow:0 10px 30px rgba(23,43,77,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:252px;background:var(--navy);color:#d8e1f3;padding:25px 16px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 12px 30px}.brandmark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#6e94ff,#3158df);display:grid;place-items:center;color:white;font-weight:900;font-size:18px;box-shadow:0 7px 18px #3158df66}.brand strong{font-size:18px;letter-spacing:1.4px;color:white}.brand small{display:block;color:#9eacc6;font-size:10px;letter-spacing:2px;margin-top:2px}.navlabel{font-size:10px;letter-spacing:1.6px;color:#7183a6;padding:12px 13px 8px;font-weight:800}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:13px;color:#aebbd2;background:transparent;padding:12px 13px;border-radius:10px;text-align:left;font-weight:600;transition:.2s}.nav button:hover,.nav button.active{background:#263b65;color:#fff}.nav button.active{box-shadow:inset 3px 0 #7fa0ff}.ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;padding:15px 12px 0;border-top:1px solid #2a3a5b;color:#9eacc6;font-size:12px;line-height:1.6}.sidebottom b{color:#fff}.main{margin-left:252px;width:calc(100% - 252px);padding:0 34px 40px}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--ink)}.topright{display:flex;align-items:center;gap:18px}.search{position:relative}.search input{width:220px;padding:11px 13px 11px 36px;border:1px solid var(--line);border-radius:10px;background:white;outline:none}.search span{position:absolute;left:12px;top:9px;color:#8792a7;font-size:17px}.iconbtn{width:38px;height:38px;background:white;border:1px solid var(--line);border-radius:11px;color:#65728a;position:relative}.dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#ed6672;right:8px;top:7px;border:1px solid white}.avatar{width:38px;height:38px;border-radius:50%;background:#dce6ff;color:#3158c9;display:grid;place-items:center;font-weight:800}.profile{display:flex;align-items:center;gap:10px}.profile b{font-size:12px;display:block}.profile small{font-size:11px;color:var(--muted)}.pagehead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.pagehead h1{font-size:26px;margin:7px 0 5px;letter-spacing:-.7px}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:9px}.btn{padding:10px 15px;border-radius:9px;font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:7px}.primary{background:var(--blue);color:white;box-shadow:0 5px 12px #3867f533}.secondary{background:white;border:1px solid var(--line);color:#526079}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:600}.stat-icon{width:34px;height:34px;border-radius:10px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-size:16px}.stat-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:13px 0 7px}.stat-foot{font-size:11px;color:var(--muted)}.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}.dashgrid{grid-template-columns:1.55fr 1fr;margin-bottom:18px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.cardhead h3{margin:0;font-size:14px}.cardhead small{color:var(--muted)}.select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;color:#637089;background:#fff;font-size:11px}.chart{height:205px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.legend{display:flex;gap:17px;color:var(--muted);font-size:11px;margin-top:5px}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:var(--blue)}.legend i.orange{background:#f0aa54}.deptlist{display:grid;gap:17px}.deptrow{display:grid;grid-template-columns:92px 1fr 32px;align-items:center;gap:10px;font-size:12px}.track{height:8px;background:#f0f3f8;border-radius:10px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#4775fb,#81a0ff);border-radius:10px}.deptrow b{text-align:right;font-size:12px}.bottomgrid{grid-template-columns:1.45fr 1fr}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8994a8;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #f0f2f7;font-size:12px}tr:last-child td{border-bottom:0}.person{display:flex;align-items:center;gap:9px}.miniavatar{width:30px;height:30px;border-radius:9px;background:#e8edff;color:#4264ca;display:grid;place-items:center;font-weight:800;font-size:10px}.person b{display:block;font-size:12px}.person small{color:var(--muted);font-size:10px}.pill{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;background:#e9f8f2;color:#14966c}.pill.pending{background:#fff5e5;color:#c58320}.pill.leave{background:#f0edff;color:#7657ca}.activity{display:grid;gap:16px}.activityitem{display:flex;gap:11px;align-items:flex-start}.activitydot{width:30px;height:30px;border-radius:10px;background:#eef2ff;color:#4c6ce2;display:grid;place-items:center;flex:none}.activityitem b{font-size:12px;display:block;margin:1px 0 4px}.activityitem small{color:var(--muted);font-size:11px}.section{display:none}.section.active{display:block}.section .card{margin-bottom:17px}.toolbar{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px}.toolbar input{border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-width:230px;outline:none}.toolbar select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:#637089}.emptyhint{color:var(--muted);font-size:12px}.employeegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.emp-card{border:1px solid var(--line);border-radius:12px;padding:16px}.emp-top{display:flex;gap:11px;align-items:center;margin-bottom:14px}.emp-card h4{margin:0 0 3px;font-size:13px}.emp-card small{color:var(--muted)}.emp-meta{display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.attendancehero{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.clock{font-size:35px;font-weight:800;letter-spacing:-1px;margin:10px 0}.clockbox{background:linear-gradient(135deg,#14264a,#2e4c85);color:white;border-radius:13px;padding:23px}.clockbox p{color:#c0cce3;font-size:12px}.clockbox .btn{background:#fff;color:#25468d}.leavecards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:16px}.leave-stat{padding:15px;border:1px solid var(--line);border-radius:11px}.leave-stat strong{font-size:23px;display:block;margin-top:7px}.performance{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.perf-card{border:1px solid var(--line);padding:15px;border-radius:11px}.score{font-size:26px;font-weight:800;color:var(--blue);margin:10px 0}.progress{height:7px;background:#eef1f7;border-radius:8px;margin-top:10px}.progress span{display:block;height:100%;background:var(--blue);border-radius:8px}.commgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.announcement{padding:16px;border:1px solid var(--line);border-radius:11px;margin-bottom:11px}.announcement h4{margin:8px 0 5px;font-size:13px}.announcement p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.candidate{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.candidate:last-child{border:0}.candidate b{font-size:12px}.candidate small{display:block;color:var(--muted);margin-top:3px}.reportgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.reporttile{padding:18px;border:1px solid var(--line);border-radius:12px}.reporttile .stat-icon{margin-bottom:13px}.reporttile h4{margin:0 0 6px}.reporttile p{color:var(--muted);font-size:11px;line-height:1.5}.reporttile button{margin-top:7px}.modalback{display:none;position:fixed;inset:0;background:#0b1735a8;z-index:20;align-items:center;justify-content:center;padding:20px}.modalback.show{display:flex}.modal{background:white;border-radius:16px;width:min(480px,100%);padding:23px;box-shadow:0 25px 80px #0b173555}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h3{margin:0}.close{background:#f1f3f8;border-radius:8px;width:30px;height:30px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700;color:#65728a}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;outline:none}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:24px;bottom:24px;background:#14264a;color:white;padding:13px 17px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;z-index:30;font-size:12px}.toast.show{opacity:1;transform:translateY(0)}.mobilemenu{display:none}.footer{font-size:10px;color:#9aa4b5;text-align:center;padding:20px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.dashgrid,.bottomgrid{grid-template-columns:1fr}.employeegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:0 16px 30px}.topbar{height:65px;margin-bottom:20px}.mobilemenu{display:inline-grid}.search{display:none}.profile .ptext{display:none}.pagehead{align-items:flex-start;gap:12px;flex-direction:column}.stats{gap:10px}.card{padding:15px}.attendancehero,.commgrid{grid-template-columns:1fr}.employeegrid,.performance,.reportgrid{grid-template-columns:1fr}.leavecards{grid-template-columns:repeat(3,1fr)}.leave-stat{padding:10px}.leave-stat strong{font-size:19px}.topright{gap:9px}}
+
+/* SmartHR — premium experience layer */
+:root{--navy:#101b36;--navy2:#1a2b50;--blue:#4169f5;--bg:#f3f6fc;--line:#e6ebf4;--shadow:0 14px 38px rgba(24,42,79,.065)}
+body{background:radial-gradient(ellipse at 85% 0%,rgba(87,119,255,.075),transparent 28%),#f4f6fb}
+.sidebar{background:linear-gradient(180deg,#101a34 0%,#17294d 56%,#101d39 100%);box-shadow:12px 0 35px rgba(15,28,57,.08)}
+.brandmark{background:linear-gradient(140deg,#8ba7ff 0%,#496df0 48%,#2946b5 100%);box-shadow:0 8px 24px #456cf45c}
+.nav button{position:relative;overflow:hidden;border:1px solid transparent}
+.nav button:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.075),transparent);transform:translateX(-120%);transition:transform .55s}
+.nav button:hover:after{transform:translateX(120%)}
+.nav button.active{background:linear-gradient(100deg,#2b4476,#253b68);border-color:#405987;box-shadow:inset 3px 0 #8caaff,0 8px 18px #07152d35}
+.card{border-radius:17px;box-shadow:0 7px 25px rgba(25,43,79,.045);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.card:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(25,43,79,.085);border-color:#d8e1f2}
+.stat-icon{border-radius:12px;background:linear-gradient(145deg,#edf2ff,#e5ebff);box-shadow:inset 0 1px 0 white}
+.btn,.emp-card,.perf-card,.reporttile{transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn:hover,.emp-card:hover,.perf-card:hover,.reporttile:hover{transform:translateY(-2px)}
+.section.active{animation:sectionIn .42s ease both}
+@keyframes sectionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.executive-banner{position:relative;isolation:isolate;overflow:hidden;min-height:228px;margin:-2px 0 20px;padding:29px 34px;border-radius:21px;color:white;background:linear-gradient(112deg,#101d3b 0%,#1b3262 54%,#3557b6 100%);box-shadow:0 18px 42px rgba(28,54,113,.2);display:flex;align-items:center;justify-content:space-between}
+.executive-banner:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.07) 48%,transparent 72%);background-size:220% 100%;animation:bannerSheen 9s ease-in-out infinite}
+@keyframes bannerSheen{0%,35%{background-position:150% 0}75%,100%{background-position:-80% 0}}
+.banner-copy{position:relative;z-index:2;max-width:620px}
+.banner-kicker{display:flex;align-items:center;gap:9px;color:#aebfff;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#62e4bb;box-shadow:0 0 0 4px #62e4bb24;animation:livePulse 2s infinite}
+@keyframes livePulse{50%{box-shadow:0 0 0 8px #62e4bb08}}
+.banner-copy h2{font-size:clamp(21px,2.2vw,29px);letter-spacing:-.8px;line-height:1.2;margin:15px 0 8px;max-width:560px}
+.banner-copy p{color:#c3cee8;font-size:12px;line-height:1.7;max-width:510px;margin:0}
+.banner-actions{display:flex;align-items:center;gap:15px;margin-top:19px;flex-wrap:wrap}
+.banner-btn{border:0;border-radius:9px;padding:10px 14px;background:#fff;color:#1d3470;font-size:11px;font-weight:800;box-shadow:0 7px 18px #07142d30}
+.banner-btn span{margin-left:12px;color:#466af0}
+.banner-caption{font-size:10px;color:#a9b8dc}
+.banner-visual{position:relative;width:210px;height:180px;flex:none;margin:0 34px 0 15px}
+.orbit{position:absolute;border:1px solid #b7c9ff35;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);animation:orbitSpin 22s linear infinite}
+.orbit-a{width:170px;height:170px;border-style:dashed}.orbit-b{width:125px;height:125px;animation-direction:reverse;animation-duration:16s}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#8da9ff,#4267e9);font-size:24px;font-weight:900;box-shadow:0 12px 35px #06133270,inset 0 1px 0 #ffffff80;animation:coreFloat 4s ease-in-out infinite}
+@keyframes coreFloat{50%{transform:translate(-50%,-56%)}}
+.float-chip{position:absolute;padding:9px 12px;border:1px solid #ffffff32;border-radius:11px;background:#ffffff18;backdrop-filter:blur(12px);box-shadow:0 9px 22px #07142d24;animation:chipFloat 5s ease-in-out infinite}
+.float-chip b{display:block;font-size:13px;color:#fff}.float-chip small{display:block;color:#c5d2f2;font-size:9px;margin-top:3px}
+.chip-top{top:8px;right:-10px}.chip-bottom{bottom:6px;left:-16px;animation-delay:-2.3s}
+@keyframes chipFloat{50%{transform:translateY(-7px)}}
+.banner-orb{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none;z-index:-1}
+.orb-one{width:270px;height:270px;right:15%;top:-200px;background:#5b83ff30}.orb-two{width:200px;height:200px;right:-70px;bottom:-150px;background:#9eafff22}
+.banner-pagination{position:absolute;bottom:13px;left:34px;display:flex;gap:5px}
+.banner-page{width:5px;height:5px;border-radius:9px;background:#ffffff50;transition:width .3s}.banner-page.active{width:20px;background:#fff}
+@media(max-width:1100px){.executive-banner{padding:25px}.banner-visual{margin-right:12px;transform:scale(.9)}}
+@media(max-width:760px){.executive-banner{min-height:250px;padding:23px 20px;align-items:flex-start}.banner-visual{position:absolute;right:-36px;bottom:0;opacity:.28;transform:scale(.85)}.banner-copy{max-width:100%}.banner-pagination{left:20px}.banner-caption{display:none}.main{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
+<style id="jtg-inspired-theme">
 :root{
-  --bg:#f2f5f7; --surface:#ffffff; --surface2:#f6f8fa; --ink:#10202e; --muted:#566676; --line:#dde4ea;
-  --accent:#0b6b6f; --accent-ink:#ffffff; --accent-soft:#dcf0ef; --warm:#c2570c; --warm-soft:#fbe9dc;
-  --good:#1b7f4b; --good-soft:#dff3e8; --warn:#9a5b00; --warn-soft:#fbefd3; --bad:#b42318; --bad-soft:#fbe4e1;
-  --c1:#0b6b6f; --c2:#c2570c; --c3:#3a6fd0; --c4:#8a96a3;
-  --font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --font-head:'Space Grotesk','Inter',system-ui,sans-serif;
-  --shadow:0 1px 2px rgba(16,32,46,.06),0 4px 14px rgba(16,32,46,.05);
+ --navy:#082f3b;--navy2:#104b58;--blue:#087f9c;--blue2:#e4f5f7;
+ --ink:#12313a;--muted:#71868d;--line:#dce9eb;--bg:#f2f7f7;
+ --green:#159b76;--shadow:0 12px 32px rgba(8,47,59,.07)
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0c1520; --surface:#13202c; --surface2:#192938; --ink:#e7eef4; --muted:#94a5b5; --line:#263748;
-  --accent:#3cc3c0; --accent-ink:#06201f; --accent-soft:#11373a; --warm:#f0913b; --warm-soft:#3a2615;
-  --good:#4cc38a; --good-soft:#12301f; --warn:#e6b04a; --warn-soft:#352a10; --bad:#f0776b; --bad-soft:#3b1a17;
-  --c1:#3cc3c0; --c2:#f0913b; --c3:#6f9cf0; --c4:#8294a6; --shadow:0 1px 2px rgba(0,0,0,.4);
-  color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0c1520; --surface:#13202c; --surface2:#192938; --ink:#e7eef4; --muted:#94a5b5; --line:#263748;
-  --accent:#3cc3c0; --accent-ink:#06201f; --accent-soft:#11373a; --warm:#f0913b; --warm-soft:#3a2615;
-  --good:#4cc38a; --good-soft:#12301f; --warn:#e6b04a; --warn-soft:#352a10; --bad:#f0776b; --bad-soft:#3b1a17;
-  --c1:#3cc3c0; --c2:#f0913b; --c3:#6f9cf0; --c4:#8294a6; --shadow:0 1px 2px rgba(0,0,0,.4);
-  color-scheme:dark}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;line-height:1.5;margin:0}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:60}
-h1,h2,h3{font-family:var(--font-head);margin:0;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:1.55rem;line-height:1.2} h2{font-size:1.05rem} h3{font-size:.95rem}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.muted{color:var(--muted)} .num{font-variant-numeric:tabular-nums}
-.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}
-.rail{background:var(--surface);border-right:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:18px 12px;display:flex;flex-direction:column;gap:14px}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 8px}
-.mark{width:36px;height:36px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 18px var(--font-head)}
-.brand b{font:600 1rem var(--font-head);display:block;line-height:1.15}
-.brand small{color:var(--muted);font-size:.72rem;display:block;line-height:1.25}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav .grp{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:12px 10px 4px}
-.nav button{display:flex;gap:10px;align-items:center;border:0;background:none;padding:9px 10px;border-radius:8px;color:var(--muted);text-align:left;width:100%}
-.nav button:hover{background:var(--surface2);color:var(--ink)}
-.nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.nav .cnt{margin-left:auto;background:var(--warm);color:#fff;border-radius:99px;font-size:.68rem;padding:0 7px;line-height:18px}
-.railfoot{margin-top:auto;font-size:.72rem;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
-.main{min-width:0}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
-.top .in{display:flex;align-items:center;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top .title{font:600 .95rem var(--font-head);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.top .title span{color:var(--muted);font-weight:500}
-.sp{flex:1}
-.ib{border:1px solid var(--line);background:var(--surface);border-radius:9px;width:36px;height:36px;display:grid;place-items:center;position:relative}
-.ib:hover{background:var(--surface2)}
-.ib .dot{position:absolute;top:-5px;right:-5px;background:var(--warm);color:#fff;border-radius:99px;font-size:.65rem;min-width:17px;line-height:17px;text-align:center}
-.menu{display:none}
-select.sel,input.fld,textarea.fld,select.fld{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;min-width:0}
-.wrap{padding-block:22px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
-.ph{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-.ph p{margin:4px 0 0;color:var(--muted);max-width:68ch}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);min-width:0}
-.card>h2,.card>.ch{margin-bottom:12px}
-.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.kpi .l{color:var(--muted);font-size:.78rem}
-.kpi .v{font:600 1.7rem var(--font-head);margin-top:2px}
-.kpi .s{font-size:.76rem;color:var(--muted)}
-.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:.72rem;font-weight:600;background:var(--surface2);color:var(--muted);white-space:nowrap;border:1px solid var(--line)}
-.pill.good{background:var(--good-soft);color:var(--good);border-color:transparent}
-.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
-.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
-.pill.info{background:var(--accent-soft);color:var(--accent);border-color:transparent}
-.sim{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warm);background:var(--warm-soft);padding:1px 8px;border-radius:5px;white-space:nowrap}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 12px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
-.btn:hover{background:var(--surface2)}
-.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.pri:hover{filter:brightness(1.08)}
-.btn.sm{padding:3px 9px;font-size:.8rem}
-.btn.bad{color:var(--bad)}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;font-size:.85rem}
-th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;background:var(--surface2);white-space:nowrap}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:last-child td{border-bottom:0}
-tbody tr.click{cursor:pointer} tbody tr.click:hover{background:var(--surface2)}
-td.r,th.r{text-align:right}
-.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 .72rem var(--font-head);color:#fff;flex:none}
-.who{display:flex;gap:10px;align-items:center;min-width:0}
-.who b{display:block;font-weight:600;line-height:1.2}.who small{color:var(--muted)}
-.hb{display:grid;grid-template-columns:minmax(90px,150px) 1fr 34px;gap:10px;align-items:center;margin:7px 0;font-size:.82rem}
-.hb .t{height:9px;border-radius:5px;background:var(--surface2);overflow:hidden}
-.hb .t i{display:block;height:100%;background:var(--accent);border-radius:5px}
-.prog{height:7px;border-radius:5px;background:var(--surface2);overflow:hidden;min-width:60px}
-.prog i{display:block;height:100%;background:var(--accent)}
-.list{display:flex;flex-direction:column}
-.row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row .grow{flex:1;min-width:0}
-.row.unread .grow b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warm);margin-right:7px}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.kan{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
-.col{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
-.col h3{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
-.cand{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:8px}
-.cand b{display:block}
-.flow{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap}
-.node{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface2)}
-.node b{display:block;font-size:.85rem}
-.arrow{align-self:center;color:var(--muted)}
-.donut{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}
-.donut div{width:78px;height:78px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;font:600 1.2rem var(--font-head);line-height:1.1}
-.donut small{display:block;font:400 .65rem var(--font-body);color:var(--muted)}
-.leg{display:flex;flex-direction:column;gap:5px;font-size:.82rem}
-.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
-.chart text{fill:var(--muted);font-size:10px;font-family:var(--font-body)}
-.chart .vt{fill:var(--ink);font-weight:600}
-.chart{width:100%;height:auto;display:block}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--line);z-index:80;overflow:auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 30px 18px;padding-top:calc(18px + env(safe-area-inset-top,0px));box-shadow:-10px 0 30px rgba(0,0,0,.18)}
-.scrim{position:fixed;inset:0;background:rgba(8,16,24,.45);z-index:70}
-.dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:.85rem;margin:0}
-.dl dt{color:var(--muted)} .dl dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.sec{margin-top:18px}
-.sec>h3{margin-bottom:8px;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.note{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;color:var(--muted);font-size:.8rem;background:var(--surface2)}
-.note b{color:var(--ink)}
-.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.login .l{background:linear-gradient(160deg,#0a3f45,#0b6b6f 60%,#14867c);color:#f2fbfa;padding:44px max(24px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;justify-content:center;gap:18px}
-.login .l h1{font-size:2.2rem;line-height:1.1}
-.login .l li{margin:8px 0;color:#d4efec}
-.login .r{display:flex;align-items:center;justify-content:center;padding:28px max(20px,env(safe-area-inset-right,0px))}
-.login .box{width:min(420px,100%);display:flex;flex-direction:column;gap:12px}
-.rolebtn{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:12px;width:100%}
-.rolebtn:hover{border-color:var(--accent);background:var(--accent-soft)}
-.rolebtn b{display:block}
-.phase{border-left:3px solid var(--accent);padding-left:12px}
-.phase.p2{border-color:var(--c3)} .phase.p3{border-color:var(--c2)}
-.phase ul{margin:8px 0 0;padding-left:18px} .phase li{margin:4px 0}
-#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:9px;z-index:99;font-size:.85rem;max-width:90vw}
-.tabbar{display:none}
-.ringrow{display:flex;gap:14px;flex-wrap:wrap}
-.ring{flex:1;min-width:80px;text-align:center}
-.ring .v{font:600 1.5rem var(--font-head)}
-.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
-.qa button{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:14px 8px;font-weight:500}
-.qa button:hover{background:var(--accent-soft)}
-.qa svg{width:22px;height:22px;color:var(--accent)}
-@media (max-width:900px){
-  .app{grid-template-columns:minmax(0,1fr)}
-  .rail{position:fixed;left:0;top:0;bottom:0;width:min(290px,86vw);z-index:90;transform:translateX(-102%);transition:transform .2s;max-height:none;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px))}
-  .rail.open{transform:none}
-  .menu{display:grid}
-  .login{grid-template-columns:minmax(0,1fr)}
-  .login .l{padding-block:30px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);z-index:50;padding:4px max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px))}
-  .tabbar button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;font-size:.66rem;color:var(--muted)}
-  .tabbar button.on{color:var(--accent);font-weight:600}
-  .wrap{padding-bottom:96px}
-  .dl{grid-template-columns:110px 1fr}
-  #roleSel{max-width:120px}
-  .hide-s{display:none}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+body{background:radial-gradient(ellipse at 82% 0%,rgba(12,151,169,.09),transparent 30%),#f2f7f7;color:var(--ink)}
+.sidebar{background:linear-gradient(180deg,#062b36 0%,#0b3c49 58%,#082f3b 100%)}
+.brandmark,.auth-mark{background:linear-gradient(135deg,#4168e8 0%,#8a4fce 26%,#ed6b8c 48%,#f5ad45 66%,#62b879 82%,#28a9c4 100%);box-shadow:0 8px 24px #071c2d55}
+.brand strong{letter-spacing:.7px}
+.nav button.active{background:linear-gradient(100deg,#155665,#174b59);border-color:#287080;box-shadow:inset 3px 0 #50c6d3,0 8px 18px #061d2635}
+.nav button:hover{background:#164b58;color:white}
+.main{background:transparent}
+.eyebrow{color:#07839a}
+.primary{background:linear-gradient(110deg,#087f9c,#16a0a5);box-shadow:0 5px 14px #087f9c33}
+.stat-icon{background:linear-gradient(145deg,#e5f7f7,#e7efff);color:#087f9c}
+.fill{background:linear-gradient(90deg,#087f9c,#55c2bd)}
+.progress span{background:linear-gradient(90deg,#087f9c,#55c2bd)}
+.executive-banner{background:linear-gradient(112deg,#062d39 0%,#105363 57%,#087f9c 100%);box-shadow:0 18px 42px rgba(8,65,78,.19)}
+.orbit-core{background:linear-gradient(145deg,#64d2d0,#087f9c)}
+.auth-visual{background:radial-gradient(circle at 15% 15%,#176a7a 0,#0b3d4a 43%,#062b36 100%)}
+.auth-mark{border-radius:14px}
+.auth-copy .eyebrow{color:#78d4d8}
+.auth-panel{background:linear-gradient(145deg,#f8fbfb,#eef5f5)}
+.auth-box h2{color:#12313a}
+.auth-field input:focus{border-color:#1398a8;box-shadow:0 0 0 3px #1398a81c}
+.auth-submit{background:linear-gradient(110deg,#087f9c,#16a0a5)!important}
+.card{border-color:#e0ebec}
+.pill{background:#e5f7f0;color:#138565}
+.clockbox{background:linear-gradient(135deg,#082f3b,#126477)}
+@media(max-width:760px){.sidebar{box-shadow:15px 0 35px #061c2d40}}
 </style>
 
-<div id="app"></div>
-<div id="toast" hidden></div>
+</head>
+<body>
+<style>
+/* SmartHR access portal */
+#authGate{position:fixed;inset:0;z-index:1000;display:grid;grid-template-columns:1.08fr .92fr;background:#f5f7fb;min-height:100vh;overflow:auto}
+.auth-visual{background:radial-gradient(circle at 15% 15%,#345aa6 0,#172d57 38%,#0d1934 100%);color:#fff;padding:clamp(30px,6vw,84px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-visual:after{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff1b;border-radius:50%;right:-140px;bottom:-150px;box-shadow:0 0 0 48px #ffffff08,0 0 0 100px #ffffff06}
+.auth-brand{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.auth-mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#8eafff,#416cf2);display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 10px 28px #07142e66}
+.auth-brand strong{font-size:22px;letter-spacing:1.2px}.auth-brand small{display:block;color:#b8c9ec;font-size:10px;letter-spacing:2px;margin-top:3px}
+.auth-copy{max-width:560px;position:relative;z-index:1;margin:65px 0}
+.auth-copy .eyebrow{color:#9ebaff}.auth-copy h1{font-size:clamp(36px,4.2vw,58px);line-height:1.08;letter-spacing:-2px;margin:17px 0}.auth-copy p{color:#c3d0e8;font-size:15px;line-height:1.8;max-width:470px}
+.auth-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:510px;position:relative;z-index:1}
+.auth-point{padding:14px;border:1px solid #ffffff22;background:#ffffff0b;border-radius:12px;color:#dce6fa;font-size:12px}
+.auth-point b{display:block;color:white;margin-bottom:5px;font-size:13px}
+.auth-visual footer{color:#91a4c8;font-size:11px;position:relative;z-index:1}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:35px 24px}
+.auth-box{width:min(450px,100%)}
+.auth-box h2{font-size:28px;letter-spacing:-.8px;margin:0 0 8px;color:#17233b}
+.auth-box .intro{color:#7b879d;margin:0 0 25px;line-height:1.6;font-size:13px}
+.auth-field{display:grid;gap:7px;margin:14px 0}.auth-field label{font-size:11px;font-weight:800;color:#53617a}
+.auth-field input{width:100%;padding:13px 14px;border:1px solid #dfe5ef;border-radius:10px;background:white;outline:none}
+.auth-field input:focus{border-color:#3867f5;box-shadow:0 0 0 3px #3867f51a}
+.auth-submit{width:100%;padding:13px;border-radius:10px;background:#3867f5;color:white;font-weight:800;margin-top:10px;box-shadow:0 8px 18px #3867f533}
+.auth-error{display:none;background:#fff0f1;color:#b33b49;padding:10px 12px;border-radius:9px;font-size:12px;margin:12px 0}
+.demo-access{border:1px solid #e6ebf3;background:white;border-radius:13px;padding:14px;margin-top:20px}
+.demo-access h3{font-size:12px;margin:0 0 10px;color:#273550}
+.demo-account{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #f0f2f7;font-size:11px}
+.demo-account:first-of-type{border-top:0}.demo-account b{display:block;font-size:11px;color:#273550}.demo-account small{color:#8994a8}
+.demo-account button{background:#eef3ff;color:#3158d9;padding:7px 9px;border-radius:7px;font-weight:800;font-size:10px;white-space:nowrap}
+.auth-note{font-size:10px;color:#8994a8;line-height:1.5;margin-top:12px}
+#appShell{display:none}#appShell.authenticated{display:block}
+.user-role{display:inline-block;background:#eef3ff;color:#3158d9;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;margin-left:5px}
+.logout-btn{background:#fff0f1;color:#bd4855;border:1px solid #f5d9dc;border-radius:9px;padding:9px 11px;font-size:11px;font-weight:800}
+@media(max-width:850px){#authGate{grid-template-columns:1fr}.auth-visual{padding:28px;min-height:330px}.auth-copy{margin:38px 0 24px}.auth-points{display:none}.auth-visual footer{display:none}.auth-panel{padding:35px 20px}}
+</style>
+<div id="authGate">
+ <section class="auth-visual">
+  <div class="auth-brand"><div class="auth-mark">S</div><div><strong>SmartHR</strong><small>PEOPLE · PERFORMANCE · PROGRESS</small></div></div>
+  <div class="auth-copy"><div class="eyebrow">THE SMARTER PEOPLE PLATFORM</div><h1>Great people.<br>Better work.</h1><p>One connected workspace for people operations, team leadership and employee experience. Sign in to continue to your role-based workspace.</p></div>
+  <div class="auth-points"><div class="auth-point"><b>People operations</b>Employee records, attendance and lifecycle workflows.</div><div class="auth-point"><b>Team leadership</b>Approvals, team visibility and performance insights.</div><div class="auth-point"><b>Talent acquisition</b>Recruitment pipeline and candidate coordination.</div><div class="auth-point"><b>Workforce insights</b>Clear reporting to support better decisions.</div></div>
+  <footer>Independent SmartHR demonstration · JTG-inspired visual reference · Workforce management experience</footer>
+ </section>
+ <section class="auth-panel"><div class="auth-box">
+  <div class="eyebrow" style="margin-bottom:10px">SECURE WORKSPACE ACCESS</div><h2>Welcome back</h2><p class="intro">Sign in with your assigned SmartHR demo account. Your workspace will open according to your role.</p>
+  <form id="authForm">
+   <div class="auth-field"><label for="authEmail">WORK EMAIL</label><input id="authEmail" type="email" placeholder="name@smarthr.demo" autocomplete="username" required></div>
+   <div class="auth-field"><label for="authPassword">PASSWORD</label><input id="authPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+   <div id="authError" class="auth-error" role="alert">The email or password is incorrect. Please try again.</div>
+   <button class="auth-submit" type="submit">Sign in to SmartHR&nbsp; →</button>
+  </form>
+  <div class="demo-access"><h3>DEMO LOGIN CREDENTIALS · SELECT TO AUTOFILL</h3>
+   <div class="demo-account"><div><b>Olivia Bennett · HR Admin</b><small>olivia.bennett@smarthr.demo</small></div><button type="button" onclick="fillDemo('olivia.bennett@smarthr.demo','SmartHR@HR26')">Use account</button></div>
+   <div class="demo-account"><div><b>Ethan Brooks · Manager</b><small>ethan.brooks@smarthr.demo</small></div><button type="button" onclick="fillDemo('ethan.brooks@smarthr.demo','SmartHR@MG26')">Use account</button></div>
+   <div class="demo-account"><div><b>Isabella Reed · Employee</b><small>isabella.reed@smarthr.demo</small></div><button type="button" onclick="fillDemo('isabella.reed@smarthr.demo','SmartHR@EM26')">Use account</button></div>
+   <div class="demo-account"><div><b>Noah Carter · Recruiter</b><small>noah.carter@smarthr.demo</small></div><button type="button" onclick="fillDemo('noah.carter@smarthr.demo','SmartHR@RC26')">Use account</button></div>
+  </div>
+  <p class="auth-note">Prototype access only: these sample credentials are for demonstration. This front-end sign-in is not production authentication and must be replaced with server-side identity, secure password hashing and session controls before deployment.</p>
+ </div></section>
+</div>
 
+<div id="appShell"><div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">D</div><div><strong>SmartHR</strong><small>PEOPLE. PERFORMANCE. PROGRESS.</small></div></div>
+ <div class="navlabel">WORKSPACE</div><nav class="nav">
+ <button class="active" data-page="overview"><span class="ico">▦</span> Overview</button>
+ <button data-page="employees"><span class="ico">♙</span> Employees</button>
+ <button data-page="attendance"><span class="ico">◷</span> Attendance</button>
+ <button data-page="leave"><span class="ico">▤</span> Leave management <span class="pill pending" style="margin-left:auto">5</span></button>
+ <button data-page="payroll"><span class="ico">₹</span> Payroll</button>
+ <button data-page="performance"><span class="ico">↗</span> Performance</button>
+ <button data-page="recruitment"><span class="ico">◎</span> Recruitment</button>
+ <button data-page="communication"><span class="ico">✉</span> Communication</button>
+ <div class="navlabel">INSIGHTS & ADMIN</div>
+ <button data-page="reports"><span class="ico">▥</span> Reports & analytics</button>
+ <button data-page="settings"><span class="ico">⚙</span> Settings</button>
+ <button data-page="uxflow"><span class="ico">⌘</span> UX screens & user flow</button>
+ </nav>
+ <div class="sidebottom"><b>Workspace demo</b><br>Sample organization · FY 2026–27<br><br>🔒 Secure HR workspace<br><span style="color:#7183a6">Prototype environment · v1.0</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="iconbtn mobilemenu" id="menuBtn">☰</button><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Overview</b></div></div><div class="topright"><div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search employees, teams..."></div><button class="iconbtn" onclick="notify('You are all caught up.')">♧<i class="dot"></i></button><div class="profile"><div class="avatar">AM</div><div class="ptext"><b>Alex Morgan</b><small>HR Administrator ▾</small></div></div></div></header>
+<section class="section active" id="overview">
+ <div class="pagehead"><div><div class="eyebrow">Tuesday, 16 December 2026</div>
+<h1>Good morning, Alex 👋</h1><div class="sub">Here’s what’s happening across your workforce today.</div></div><div class="actions"><button class="btn secondary" onclick="notify('Report export is ready in this demo.')">⇩ Export report</button><button class="btn primary" onclick="openModal()">＋ Add employee</button></div></div>
+ <div class="executive-banner" aria-label="Workforce intelligence highlights">
+   <div class="banner-orb orb-one"></div><div class="banner-orb orb-two"></div>
+   <div class="banner-copy"><span class="banner-kicker"><span class="live-dot"></span> PEOPLE INTELLIGENCE · LIVE DEMO</span>
+   <h2 id="insightTitle">A clearer view of your people. A smarter way to lead.</h2>
+   <p id="insightText">Bring workforce signals, team priorities and everyday HR actions together in one focused workspace.</p>
+   <div class="banner-actions"><button class="banner-btn" onclick="showPage('reports')">Explore workforce insights <span>↗</span></button><span class="banner-caption">Designed for confident people decisions</span></div></div>
+   <div class="banner-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span>DH</span></div><div class="float-chip chip-top"><b>+12.8%</b><small>Talent growth</small></div><div class="float-chip chip-bottom"><b>86%</b><small>Goal progress</small></div></div>
+   <div class="banner-pagination"><span class="banner-page active"></span><span class="banner-page"></span><span class="banner-page"></span></div>
+ </div>
+
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Total employees <span class="stat-icon">♙</span></div><div class="stat-value" id="totalEmployees">248</div><div class="stat-foot"><span class="up">↑ 8.2%</span> vs. last quarter</div></div>
+  <div class="card"><div class="stat-top">Present today <span class="stat-icon">✓</span></div><div class="stat-value">216</div><div class="stat-foot"><span class="up">87.1%</span> attendance rate</div></div>
+  <div class="card"><div class="stat-top">On leave <span class="stat-icon">◷</span></div><div class="stat-value">18</div><div class="stat-foot">Across 6 departments</div></div>
+  <div class="card"><div class="stat-top">Open positions <span class="stat-icon">◎</span></div><div class="stat-value">14</div><div class="stat-foot"><span class="up">↑ 3</span> new this month</div></div>
+ </div>
+ <div class="grid dashgrid">
+  <div class="card"><div class="cardhead"><div><h3>Workforce overview</h3><small>Employee headcount · last 6 months</small></div><select class="select"><option>Last 6 months</option><option>Last 12 months</option></select></div>
+   <div class="chart"><svg viewBox="0 0 600 210" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4775fb" stop-opacity=".22"/><stop offset="1" stop-color="#4775fb" stop-opacity="0"/></linearGradient></defs><g stroke="#edf0f6" stroke-width="1"><path d="M42 25H590M42 70H590M42 115H590M42 160H590"/></g><g fill="#9aa4b5" font-size="10"><text x="4" y="28">260</text><text x="4" y="73">240</text><text x="4" y="118">220</text><text x="4" y="163">200</text><text x="42" y="194">Jul</text><text x="145" y="194">Aug</text><text x="248" y="194">Sep</text><text x="351" y="194">Oct</text><text x="454" y="194">Nov</text><text x="557" y="194">Dec</text></g><path d="M42 150 L145 136 L248 122 L351 101 L454 79 L557 53 L557 170 L42 170Z" fill="url(#area)"/><path d="M42 150 L145 136 L248 122 L351 101 L454 79 L557 53" fill="none" stroke="#4775fb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#fff" stroke="#4775fb" stroke-width="3"><circle cx="42" cy="150" r="4"/><circle cx="145" cy="136" r="4"/><circle cx="248" cy="122" r="4"/><circle cx="351" cy="101" r="4"/><circle cx="454" cy="79" r="4"/><circle cx="557" cy="53" r="4"/></g></svg></div><div class="legend"><span><i></i> Total headcount</span><span><i class="orange"></i> Net growth trend</span></div>
+  </div>
+  <div class="card"><div class="cardhead"><div><h3>Department distribution</h3><small>People by business unit</small></div><button class="select" onclick="showPage('employees')">View team →</button></div><div class="deptlist"><div class="deptrow"><span>Technology</span><div class="track"><div class="fill" style="width:82%"></div></div><b>82</b></div><div class="deptrow"><span>Sales</span><div class="track"><div class="fill" style="width:65%"></div></div><b>65</b></div><div class="deptrow"><span>Operations</span><div class="track"><div class="fill" style="width:48%"></div></div><b>48</b></div><div class="deptrow"><span>Finance</span><div class="track"><div class="fill" style="width:29%"></div></div><b>29</b></div><div class="deptrow"><span>HR & Admin</span><div class="track"><div class="fill" style="width:24%"></div></div><b>24</b></div></div><div style="margin-top:20px;padding:12px;background:#f6f8fc;border-radius:10px;font-size:11px;color:#6f7c92"> <b style="color:#253653">248 employees</b> across 5 core departments</div></div>
+ </div>
+ <div class="grid bottomgrid"><div class="card"><div class="cardhead"><div><h3>Recently joined</h3><small>Latest additions to your team</small></div><button class="select" onclick="showPage('employees')">View all →</button></div><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Joined</th><th>Status</th></tr></thead><tbody id="recentRows"><tr><td><div class="person"><div class="miniavatar">PS</div><div><b>Priya Sharma</b><small>EMP-0249</small></div></div></td><td>Technology</td><td>15 Dec 2026</td><td><span class="pill">Active</span></td></tr><tr><td><div class="person"><div class="miniavatar">RK</div><div><b>Rahul Kapoor</b><small>EMP-0248</small></div></div></td><td>Finance</td><td>12 Dec 2026</td><td><span class="pill">Active</span></td></tr><tr><td><div class="person"><div class="miniavatar">AM</div><div><b>Ananya Mehta</b><small>EMP-0247</small></div></div></td><td>Marketing</td><td>10 Dec 2026</td><td><span class="pill">Active</span></td></tr></tbody></table></div></div>
+ <div class="card"><div class="cardhead"><div><h3>HR activity</h3><small>Latest workspace updates</small></div><span class="pill">Live demo</span></div><div class="activity"><div class="activityitem"><div class="activitydot">✓</div><div><b>Leave request submitted</b><small>Neha Verma · 2 hours ago</small></div></div><div class="activityitem"><div class="activitydot">♙</div><div><b>New employee onboarded</b><small>Priya Sharma · Yesterday</small></div></div><div class="activityitem"><div class="activitydot">↗</div><div><b>Quarterly review cycle opened</b><small>All departments · 2 days ago</small></div></div><div class="activityitem"><div class="activitydot">✉</div><div><b>Policy announcement published</b><small>HR team · 3 days ago</small></div></div></div></div></div>
+</section>
+<section class="section" id="employees"><div class="pagehead"><div><div class="eyebrow">People directory</div><h1>Employee management</h1><div class="sub">A unified view of your people, roles and teams.</div></div><button class="btn primary" onclick="openModal()">＋ Add employee</button></div><div class="card"><div class="toolbar"><input id="empSearch" placeholder="Search name, role or ID..." oninput="renderEmployees()"><select id="deptFilter" onchange="renderEmployees()"><option value="">All departments</option><option>Technology</option><option>Sales</option><option>Operations</option><option>Finance</option><option>Human Resources</option></select></div><div class="employeegrid" id="employeeGrid"></div></div></section>
+<section class="section" id="attendance"><div class="pagehead"><div><div class="eyebrow">Time & presence</div><h1>Attendance</h1><div class="sub">Daily attendance visibility and time management.</div></div><button class="btn secondary" onclick="notify('Attendance sheet exported in demo mode.')">⇩ Export attendance</button></div><div class="attendancehero"><div class="clockbox"><div class="eyebrow" style="color:#9fb8ff">YOUR WORKSPACE</div><div class="clock" id="clock">09:30:00 AM</div><p id="clockDate">Tuesday, 16 December 2026</p><button class="btn" id="clockBtn" onclick="toggleClock()">Check in</button></div><div class="card"><div class="cardhead"><h3>Today's snapshot</h3><span class="pill">16 Dec 2026</span></div><div class="leavecards"><div class="leave-stat"><span class="sub">Present</span><strong>216</strong></div><div class="leave-stat"><span class="sub">Late</span><strong>09</strong></div><div class="leave-stat"><span class="sub">Absent</span><strong>14</strong></div></div><div class="sub">Attendance rate</div><div class="progress"><span style="width:87%"></span></div><p class="sub">87.1% of expected workforce is present today.</p></div></div><div class="card"><div class="cardhead"><h3>Attendance register</h3><small>Sample employee records</small></div><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead><tbody><tr><td>Priya Sharma</td><td>Technology</td><td>09:02 AM</td><td>—</td><td><span class="pill">Present</span></td></tr><tr><td>Rahul Kapoor</td><td>Finance</td><td>09:18 AM</td><td>—</td><td><span class="pill pending">Late</span></td></tr><tr><td>Ananya Mehta</td><td>Sales</td><td>08:54 AM</td><td>—</td><td><span class="pill">Present</span></td></tr></tbody></table></div></div></section>
+<section class="section" id="leave"><div class="pagehead"><div><div class="eyebrow">Time off & approvals</div><h1>Leave management</h1><div class="sub">Review requests and keep leave balances transparent.</div></div><button class="btn primary" onclick="notify('Leave request form opened for employee self-service in this demo.')">＋ Request leave</button></div><div class="leavecards"><div class="card"><span class="sub">Pending requests</span><strong style="font-size:27px;display:block;margin-top:8px" id="pendingCount">5</strong></div><div class="card"><span class="sub">Approved this month</span><strong style="font-size:27px;display:block;margin-top:8px">32</strong></div><div class="card"><span class="sub">Employees on leave today</span><strong style="font-size:27px;display:block;margin-top:8px">18</strong></div></div><div class="card"><div class="cardhead"><h3>Leave requests</h3><small>Actionable approval queue</small></div><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Leave type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status / action</th></tr></thead><tbody id="leaveRows"><tr><td><b>Neha Verma</b></td><td>Casual</td><td>19–20 Dec</td><td>2</td><td>Personal work</td><td><button class="btn primary" onclick="approve(this)">Approve</button> <button class="btn secondary" onclick="reject(this)">Decline</button></td></tr><tr><td><b>Arjun Singh</b></td><td>Sick</td><td>17 Dec</td><td>1</td><td>Medical rest</td><td><button class="btn primary" onclick="approve(this)">Approve</button> <button class="btn secondary" onclick="reject(this)">Decline</button></td></tr><tr><td><b>Meera Joshi</b></td><td>Earned</td><td>22–24 Dec</td><td>3</td><td>Family travel</td><td><button class="btn primary" onclick="approve(this)">Approve</button> <button class="btn secondary" onclick="reject(this)">Decline</button></td></tr></tbody></table></div></div></section>
+<section class="section" id="payroll"><div class="pagehead"><div><div class="eyebrow">Compensation overview</div><h1>Payroll</h1><div class="sub">High-level payroll visibility for HR and finance teams.</div></div><button class="btn secondary" onclick="notify('Payroll summary exported in demo mode.')">⇩ Export summary</button></div><div class="grid stats"><div class="card"><div class="stat-top">Monthly payroll <span class="stat-icon">₹</span></div><div class="stat-value">₹1.42 Cr</div><div class="stat-foot">Illustrative monthly gross</div></div><div class="card"><div class="stat-top">Employees paid <span class="stat-icon">✓</span></div><div class="stat-value">242</div><div class="stat-foot">97.6% payroll coverage</div></div><div class="card"><div class="stat-top">Pending review <span class="stat-icon">◷</span></div><div class="stat-value">06</div><div class="stat-foot">Requires HR validation</div></div><div class="card"><div class="stat-top">Next pay date <span class="stat-icon">▣</span></div><div class="stat-value" style="font-size:23px">31 Dec</div><div class="stat-foot">December 2026 cycle</div></div></div><div class="card"><div class="cardhead"><h3>Payroll register</h3><span class="pill pending">Illustrative data</span></div><div class="tablewrap"><table><thead><tr><th>Employee</th><th>Department</th><th>Gross salary</th><th>Deductions</th><th>Net pay</th><th>Status</th></tr></thead><tbody><tr><td>Priya Sharma</td><td>Technology</td><td>₹85,000</td><td>₹8,500</td><td>₹76,500</td><td><span class="pill">Processed</span></td></tr><tr><td>Rahul Kapoor</td><td>Finance</td><td>₹72,000</td><td>₹7,200</td><td>₹64,800</td><td><span class="pill">Processed</span></td></tr><tr><td>Ananya Mehta</td><td>Sales</td><td>₹68,000</td><td>₹6,800</td><td>₹61,200</td><td><span class="pill pending">Review</span></td></tr></tbody></table></div><p class="emptyhint">Payroll figures are fictional demonstration values and are not connected to a live payroll system.</p></div></section>
+<section class="section" id="performance"><div class="pagehead"><div><div class="eyebrow">Growth & development</div><h1>Performance management</h1><div class="sub">Track goals, review cycles and employee development.</div></div><button class="btn primary" onclick="notify('New review cycle created in demo mode.')">＋ Start review cycle</button></div><div class="grid stats"><div class="card"><div class="stat-top">Review completion <span class="stat-icon">✓</span></div><div class="stat-value">78%</div><div class="stat-foot">Q4 2026 review cycle</div></div><div class="card"><div class="stat-top">Reviews pending <span class="stat-icon">◷</span></div><div class="stat-value">54</div><div class="stat-foot">Across all departments</div></div><div class="card"><div class="stat-top">Average rating <span class="stat-icon">★</span></div><div class="stat-value">4.2/5</div><div class="stat-foot">Current review cycle</div></div><div class="card"><div class="stat-top">Goals achieved <span class="stat-icon">◎</span></div><div class="stat-value">86%</div><div class="stat-foot">Of tracked quarterly goals</div></div></div><div class="card"><div class="cardhead"><h3>Performance review interface</h3><small>Illustrative employee review cards</small></div><div class="performance"><div class="perf-card"><div class="person"><div class="miniavatar">PS</div><div><b>Priya Sharma</b><small>Software Engineer</small></div></div><div class="score">4.7 <small style="font-size:12px;color:#8792a7">/ 5.0</small></div><span class="pill">Exceeds expectations</span><div class="progress"><span style="width:94%"></span></div><p class="sub">Goals achieved: 94%</p><button class="btn secondary" onclick="notify('Review detail opened for Priya Sharma.')">View review</button></div><div class="perf-card"><div class="person"><div class="miniavatar">RK</div><div><b>Rahul Kapoor</b><small>Financial Analyst</small></div></div><div class="score">4.2 <small style="font-size:12px;color:#8792a7">/ 5.0</small></div><span class="pill">Strong performance</span><div class="progress"><span style="width:84%"></span></div><p class="sub">Goals achieved: 84%</p><button class="btn secondary" onclick="notify('Review detail opened for Rahul Kapoor.')">View review</button></div><div class="perf-card"><div class="person"><div class="miniavatar">AM</div><div><b>Ananya Mehta</b><small>Sales Executive</small></div></div><div class="score">3.8 <small style="font-size:12px;color:#8792a7">/ 5.0</small></div><span class="pill pending">On track</span><div class="progress"><span style="width:76%"></span></div><p class="sub">Goals achieved: 76%</p><button class="btn secondary" onclick="notify('Review detail opened for Ananya Mehta.')">View review</button></div></div></div></section>
+<section class="section" id="recruitment"><div class="pagehead"><div><div class="eyebrow">Talent acquisition</div><h1>Recruitment</h1><div class="sub">Manage hiring demand and candidate pipeline.</div></div><button class="btn primary" onclick="notify('New job requisition form opened in demo mode.')">＋ Create requisition</button></div><div class="grid stats"><div class="card"><div class="stat-top">Open positions <span class="stat-icon">◎</span></div><div class="stat-value">14</div><div class="stat-foot">Across 5 departments</div></div><div class="card"><div class="stat-top">Active candidates <span class="stat-icon">♙</span></div><div class="stat-value">86</div><div class="stat-foot">In current pipeline</div></div><div class="card"><div class="stat-top">Interviews this week <span class="stat-icon">▣</span></div><div class="stat-value">21</div><div class="stat-foot">Scheduled interviews</div></div><div class="card"><div class="stat-top">Offers released <span class="stat-icon">✉</span></div><div class="stat-value">08</div><div class="stat-foot">Current month</div></div></div><div class="card"><div class="cardhead"><h3>Candidate pipeline</h3><small>Sample active candidates</small></div><div class="candidate"><div><b>Vikram Malhotra</b><small>Product Manager · Technology</small></div><span class="pill">Interview</span></div><div class="candidate"><div><b>Sana Khan</b><small>HR Business Partner · HR</small></div><span class="pill pending">Screening</span></div><div class="candidate"><div><b>Dev Patel</b><small>Data Analyst · Operations</small></div><span class="pill leave">Offer stage</span></div><div class="candidate"><div><b>Ritika Arora</b><small>Account Executive · Sales</small></div><span class="pill">Assessment</span></div></div></section>
+<section class="section" id="communication"><div class="pagehead"><div><div class="eyebrow">Employee experience</div><h1>Communication hub</h1><div class="sub">Keep employees informed, connected and engaged.</div></div><button class="btn primary" onclick="newAnnouncement()">＋ New announcement</button></div><div class="commgrid"><div class="card"><div class="cardhead"><h3>Company announcements</h3><span class="pill">All employees</span></div><div id="announcements"><div class="announcement"><span class="eyebrow">Company update · 15 Dec</span><h4>Year-end town hall – Save the date</h4><p>Join the leadership team for our year-end business update, key achievements and 2027 priorities.</p></div><div class="announcement"><span class="eyebrow">People & culture · 12 Dec</span><h4>December employee wellbeing week</h4><p>Explore the wellbeing sessions and activities planned for employees across all locations.</p></div><div class="announcement"><span class="eyebrow">Policy update · 09 Dec</span><h4>Updated hybrid work guidelines</h4><p>Please review the updated workplace guidelines shared by the People Operations team.</p></div></div></div><div class="card"><div class="cardhead"><h3>Quick communication</h3><small>Compose a team update</small></div><div class="field"><label>Audience</label><select id="audience"><option>All employees</option><option>Managers</option><option>Technology department</option><option>Sales department</option></select></div><div class="field" style="margin-top:13px"><label>Message title</label><input id="annTitle" placeholder="e.g. Upcoming team event"></div><div class="field" style="margin-top:13px"><label>Message</label><textarea id="annBody" rows="5" placeholder="Write a clear, helpful update..."></textarea></div><button class="btn primary" style="margin-top:14px" onclick="publishAnnouncement()">Publish announcement →</button></div></div></section>
+<section class="section" id="reports"><div class="pagehead"><div><div class="eyebrow">People intelligence</div><h1>Reports & analytics</h1><div class="sub">Turn workforce data into informed HR decisions.</div></div><button class="btn primary" onclick="notify('Your analytics pack is being prepared in demo mode.')">⇩ Export analytics pack</button></div><div class="reportgrid"><div class="reporttile"><div class="stat-icon">♙</div><h4>Headcount report</h4><p>Workforce size, department mix, new joiners and employee movement.</p><button class="btn secondary" onclick="notify('Headcount report generated.')">Generate report →</button></div><div class="reporttile"><div class="stat-icon">◷</div><h4>Attendance report</h4><p>Presence, absence, punctuality and attendance patterns.</p><button class="btn secondary" onclick="notify('Attendance report generated.')">Generate report →</button></div><div class="reporttile"><div class="stat-icon">↗</div><h4>Performance report</h4><p>Review progress, goal achievement and development indicators.</p><button class="btn secondary" onclick="notify('Performance report generated.')">Generate report →</button></div><div class="reporttile"><div class="stat-icon">₹</div><h4>Payroll summary</h4><p>Illustrative compensation totals and payroll processing status.</p><button class="btn secondary" onclick="notify('Payroll summary generated.')">Generate report →</button></div><div class="reporttile"><div class="stat-icon">◎</div><h4>Recruitment funnel</h4><p>Open roles, candidate stages, interviews and offers.</p><button class="btn secondary" onclick="notify('Recruitment funnel generated.')">Generate report →</button></div><div class="reporttile"><div class="stat-icon">♡</div><h4>Engagement snapshot</h4><p>Communication reach, employee experience and participation.</p><button class="btn secondary" onclick="notify('Engagement snapshot generated.')">Generate report →</button></div></div></section>
+<section class="section" id="settings"><div class="pagehead"><div><div class="eyebrow">Workspace administration</div><h1>Settings</h1><div class="sub">Configure the demonstration workspace and access model.</div></div></div><div class="card"><div class="cardhead"><h3>Organization profile</h3><span class="pill pending">Demo configuration</span></div><div class="formgrid"><div class="field"><label>Organization name</label><input value="SmartHR Demo Company"></div><div class="field"><label>Industry</label><select><option>Professional services</option><option>Technology</option><option>Manufacturing</option><option>Retail</option></select></div><div class="field"><label>Primary HR contact</label><input value="Alex Morgan"></div><div class="field"><label>Reporting year</label><select><option>FY 2026–27</option><option>FY 2025–26</option></select></div></div></div><div class="card"><div class="cardhead"><h3>Role-based access concept</h3><small>Suggested permissions model</small></div><table><thead><tr><th>Role</th><th>Employees</th><th>Leave</th><th>Payroll</th><th>Reports</th></tr></thead><tbody><tr><td><b>HR Administrator</b></td><td>Full access</td><td>Approve</td><td>Manage</td><td>Full access</td></tr><tr><td><b>HR Manager</b></td><td>Manage</td><td>Approve</td><td>View</td><td>Department</td></tr><tr><td><b>People Manager</b></td><td>Team view</td><td>Team approval</td><td>No access</td><td>Team</td></tr><tr><td><b>Employee</b></td><td>Own profile</td><td>Request</td><td>Own payslip</td><td>No access</td></tr></tbody></table></div></section>
+<section class="section" id="uxflow"><div class="pagehead"><div><div class="eyebrow">Assignment UX deliverable</div><h1>UX screens & user journey</h1><div class="sub">Login, registration and the key navigation journey for the SmartHR concept.</div></div><span class="pill">HRMM504 · Q1</span></div>
+<div class="grid dashgrid">
+<div class="card"><div class="cardhead"><h3>Login / registration screen concept</h3><span class="pill">Interactive preview</span></div>
+<div style="background:#f5f7fc;border:1px solid #e8edf5;border-radius:13px;padding:22px;max-width:440px;margin:auto">
+<div style="display:flex;align-items:center;gap:9px;margin-bottom:20px"><div class="brandmark">D</div><div><b style="letter-spacing:1px">SmartHR</b><div class="sub" style="font-size:10px">PEOPLE. PERFORMANCE. PROGRESS.</div></div></div>
+<div style="font-size:22px;font-weight:800;margin-bottom:5px">Welcome back</div><div class="sub" style="margin-bottom:18px">Sign in to your SmartHR people workspace.</div>
+<div class="field"><label>Work email</label><input id="loginEmail" type="email" value="alex.morgan@demo.com"></div><div class="field" style="margin-top:12px"><label>Password</label><input id="loginPassword" type="password" value="demopassword"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:11px;color:#6f7c92"><label><input type="checkbox" checked> Remember me</label><a href="#" onclick="event.preventDefault();notify('Contact your workspace administrator to reset your demo password.')" style="color:#3867f5">Forgot password?</a></div>
+<button class="btn primary" style="width:100%;justify-content:center" onclick="notify('Demo sign-in successful. You are already viewing the demo workspace.')">Sign in to demo workspace →</button>
+<div style="text-align:center;color:#8994a8;font-size:11px;margin:13px 0">New to your organization? <a href="#" onclick="event.preventDefault();notify('Registration is represented as an HR-admin provisioned account flow in this prototype.')" style="color:#3867f5;font-weight:700">Request access</a></div><div style="font-size:10px;color:#9aa4b5;text-align:center">Demo authentication screen · No credentials are transmitted or stored</div></div></div>
+<div class="card"><div class="cardhead"><h3>Navigation flow</h3><small>Primary HR user journey</small></div><div style="display:grid;gap:9px;max-width:430px;margin:5px auto">
+<div style="padding:13px;border:1px solid #dce5ff;background:#f4f7ff;border-radius:10px;text-align:center"><b>01 · Login / Registration</b><div class="sub">Secure access concept · role selection</div></div><div style="text-align:center;color:#91a0b8">↓</div>
+<div style="padding:13px;border:1px solid #dce5ff;background:#f4f7ff;border-radius:10px;text-align:center"><b>02 · HR Dashboard</b><div class="sub">KPIs · alerts · workforce overview</div></div><div style="text-align:center;color:#91a0b8">↓</div>
+<div style="padding:13px;border:1px solid #dce5ff;background:#f4f7ff;border-radius:10px;text-align:center"><b>03 · Employee Profile</b><div class="sub">Personal details · role · department</div></div><div style="text-align:center;color:#91a0b8">↓</div>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:9px"><div style="padding:12px;border:1px solid var(--line);border-radius:10px;text-align:center"><b>04A · Performance</b><div class="sub">Goals & reviews</div></div><div style="padding:12px;border:1px solid var(--line);border-radius:10px;text-align:center"><b>04B · Communication</b><div class="sub">Updates & notices</div></div></div><div style="text-align:center;color:#91a0b8">↓</div><div style="padding:13px;border:1px solid #dce5ff;background:#f4f7ff;border-radius:10px;text-align:center"><b>05 · Reports / Sign out</b><div class="sub">Insights · action completion</div></div></div></div></div>
+<div class="card"><div class="cardhead"><h3>UX design rationale</h3><span class="pill">Q1 / Q2 alignment</span></div><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><b>Clear hierarchy</b><p class="sub">Priority metrics appear first, followed by actionable work queues and supporting detail.</p></div><div><b>Consistent navigation</b><p class="sub">Persistent sidebar and page headings create predictable movement between HR tasks.</p></div><div><b>Responsive behavior</b><p class="sub">The sidebar collapses on smaller screens and content cards adapt to narrower layouts.</p></div></div></div></section>
+<div class="footer">SmartHR · Enterprise HRMS concept · Demo data only · Not affiliated with or endorsed by Darwinbox</div>
+</main></div></div>
+<div class="modalback" id="modal"><div class="modal"><div class="modalhead"><h3>Add employee</h3><button class="close" onclick="closeModal()">✕</button></div><div class="formgrid"><div class="field"><label>Full name *</label><input id="newName" placeholder="Employee name"></div><div class="field"><label>Employee ID</label><input id="newId" placeholder="Auto-generated" disabled></div><div class="field"><label>Job title</label><input id="newRole" placeholder="e.g. HR Executive"></div><div class="field"><label>Department</label><select id="newDept"><option>Technology</option><option>Sales</option><option>Operations</option><option>Finance</option><option>Human Resources</option></select></div><div class="field full"><label>Work email</label><input id="newEmail" type="email" placeholder="name@company.com"></div></div><div class="modalfoot"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="addEmployee()">Save employee</button></div></div></div>
+<div class="modalback" id="profileModal"><div class="modal"><div class="modalhead"><h3>Employee profile</h3><button class="close" onclick="document.getElementById('profileModal').classList.remove('show')">✕</button></div><div id="profileContent"></div><div class="modalfoot"><button class="btn secondary" onclick="document.getElementById('profileModal').classList.remove('show')">Close profile</button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-(function(){
-'use strict';
-var BRAND='SmartHR | Josh Technology Group';
-var $=function(s){return document.querySelector(s)};
-var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var inr=function(n){return '\u20B9'+Math.round(n).toLocaleString('en-IN')};
-var fmt=function(iso){return iso.split('-').reverse().join('-')};
-var pad=function(n){return String(n).padStart(2,'0')};
-var fmtD=function(d){return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()};
-var TODAY=new Date();
-
-var IC={
-grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
-users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
-clipboard:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
-clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
-calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',
-target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
-heart:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
-chart:'<path d="M3 3v18h18"/><path d="M7 15v3M12 9v9M17 5v13"/>',
-bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
-building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M8 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
-route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
-shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
-user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
-help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
-menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
-moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-x:'<path d="M18 6 6 18M6 6l12 12"/>',
-link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
-out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
-};
-var ico=function(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'};
-
-/* ---------- Sample data (fictional demonstration data) ---------- */
-var DEPTS=['Human Resources','Engineering','Product Management','Business Operations','Finance & Accounts','Talent Acquisition','Quality Assurance','Information Technology','Marketing','Administration'];
-var HEAD={'Engineering':0,'Human Resources':1,'Product Management':2,'Talent Acquisition':3,'Finance & Accounts':14,'Business Operations':6,'Quality Assurance':7,'Information Technology':8,'Marketing':9,'Administration':6};
-var RAW=[
-['Aarav Sharma','Engineering','Engineering Manager',38,'2019-06-17'],
-['Priya Verma','Human Resources','HR Business Partner',18.5,'2020-02-03'],
-['Rahul Mehta','Product Management','Senior Product Manager',34,'2019-11-11'],
-['Ananya Singh','Talent Acquisition','Talent Acquisition Lead',16,'2021-01-18'],
-['Rohan Kapoor','Engineering','Senior Software Engineer',28,'2020-08-24'],
-['Neha Gupta','Finance & Accounts','Senior Executive, Payroll',12.5,'2021-04-05'],
-['Arjun Malhotra','Business Operations','Operations Manager',24,'2018-09-10'],
-['Sneha Iyer','Quality Assurance','QA Lead',21,'2020-05-18'],
-['Karan Patel','Information Technology','IT Infrastructure Lead',22,'2022-03-14'],
-['Aditi Joshi','Marketing','Marketing Manager',22,'2021-07-12'],
-['Vikram Rao','Engineering','Principal Engineer',45,'2018-01-22'],
-['Ishita Chawla','Human Resources','HR Executive, Onboarding',8.5,'2023-06-05'],
-['Aditya Mishra','Engineering','Software Engineer',15,'2022-09-19'],
-['Pooja Nair','Product Management','Product Analyst',13,'2023-01-09'],
-['Siddharth Khanna','Finance & Accounts','Finance Controller',32,'2017-12-04'],
-['Meera Reddy','Quality Assurance','Automation Test Engineer',12,'2023-08-21'],
-['Akash Bansal','Administration','Admin & Facilities Executive',6.5,'2022-11-07'],
-['Kavya Menon','Engineering','Frontend Developer',16.5,'2022-05-30'],
-['Varun Saxena','Information Technology','Information Security Analyst',19,'2021-10-25'],
-['Riya Agarwal','Marketing','Content & Brand Executive',7.5,'2024-02-12']
+const employees=[
+{name:'Priya Sharma',id:'EMP-0249',role:'Software Engineer',dept:'Technology',email:'priya.sharma@demo.com',status:'Active'},
+{name:'Rahul Kapoor',id:'EMP-0248',role:'Financial Analyst',dept:'Finance',email:'rahul.kapoor@demo.com',status:'Active'},
+{name:'Ananya Mehta',id:'EMP-0247',role:'Sales Executive',dept:'Sales',email:'ananya.mehta@demo.com',status:'Active'},
+{name:'Neha Verma',id:'EMP-0246',role:'HR Specialist',dept:'Human Resources',email:'neha.verma@demo.com',status:'Active'},
+{name:'Arjun Singh',id:'EMP-0245',role:'Operations Lead',dept:'Operations',email:'arjun.singh@demo.com',status:'Active'},
+{name:'Meera Joshi',id:'EMP-0244',role:'Product Designer',dept:'Technology',email:'meera.joshi@demo.com',status:'Active'}
 ];
-RAW.splice(8,1,['Karan Patel','Information Technology','IT Infrastructure Lead',22,'2022-03-14']);
-var EMPS=RAW.map(function(r,i){var slug=r[0].toLowerCase().replace(' ','.');
-  return {i:i,id:'JTG-EMP-'+(1001+i),name:r[0],dept:r[1],title:r[2],ctc:r[3],joined:r[4],
-  email:slug+'@demo.smarthr.invalid',phone:'+91 90000 '+String(10001+i*7).slice(-5),
-  mode:(i%3===1?'Hybrid (3 days office)':'Hybrid (2 days office)'),loc:'Gurugram, Haryana',
-  rating:[4.2,4.5,4.0,3.8,4.4,3.9,4.1,4.3,3.7,4.0,4.8,3.6,3.5,3.9,4.6,3.8,3.4,4.1,4.2,3.7][i],
-  goal:60+(i*7)%36, review:['Completed','Manager review pending','Self-review pending'][i%3]};});
-var ATT=['P','P','W','P','P','P','L','P','P','W','P','T','P','W','P','P','L','P','P','P'];
-var ATTL={P:'Present (office)',W:'Work from home',L:'On leave',T:'Late check-in'};
-var COLORS=['#0b6b6f','#c2570c','#3a6fd0','#7a5a2e','#2c8a5b','#8a4f7d','#4d6a85','#b0762a'];
-var JOBS=[
-{id:1,t:'Senior Backend Engineer (Java)',d:'Engineering',n:3,ctc:'\u20B924\u201336 LPA'},
-{id:2,t:'DevOps Engineer',d:'Information Technology',n:1,ctc:'\u20B916\u201324 LPA'},
-{id:3,t:'QA Automation Engineer',d:'Quality Assurance',n:2,ctc:'\u20B910\u201316 LPA'},
-{id:4,t:'Frontend Developer (React)',d:'Engineering',n:2,ctc:'\u20B912\u201320 LPA'},
-{id:5,t:'HR Operations Analyst',d:'Human Resources',n:1,ctc:'\u20B96\u201310 LPA'},
-{id:6,t:'Product Analyst',d:'Product Management',n:1,ctc:'\u20B910\u201316 LPA'}];
-var STAGES=['Applied','Screening','Interview','Offer','Accepted'];
-var CANDS=[
-{id:1,n:'Harsh Tiwari',job:1,st:0,src:'Job portal',exp:'6 yrs'},
-{id:2,n:'Nidhi Pandey',job:1,st:1,src:'Referral',exp:'7 yrs'},
-{id:3,n:'Manish Yadav',job:1,st:2,src:'Job portal',exp:'8 yrs'},
-{id:4,n:'Shruti Bhatt',job:3,st:1,src:'Pod.ai (simulated feed)',exp:'4 yrs'},
-{id:5,n:'Ritika Sinha',job:3,st:2,src:'Referral',exp:'5 yrs'},
-{id:6,n:'Deepak Chauhan',job:2,st:3,src:'Job portal',exp:'5 yrs'},
-{id:7,n:'Aishwarya Kulkarni',job:5,st:0,src:'Campus drive',exp:'1 yr'},
-{id:8,n:'Mohit Arora',job:6,st:1,src:'Pod.ai (simulated feed)',exp:'3 yrs'},
-{id:9,n:'Simran Kaur',job:4,st:2,src:'Referral',exp:'4 yrs'},
-{id:10,n:'Yash Vardhan',job:1,st:0,src:'Job portal',exp:'9 yrs'},
-{id:11,n:'Tanvi Deshmukh',job:4,st:4,src:'Referral',exp:'3 yrs',emp:'JTG-EMP-1021',join:'2027-01-04'},
-{id:12,n:'Gaurav Pillai',job:2,st:4,src:'Job portal',exp:'6 yrs',emp:'JTG-EMP-1022',join:'2027-01-11'}];
-var TASKS=[['Offer letter e-signed','HR'],['Upload ID & education documents','Candidate'],['Bank account & PF/UAN details','Candidate'],['Background verification','HR'],['Laptop & access request','IT'],['Work email & ID card','IT'],['Attendance & shift profile','HR'],['Payroll salary structure setup','Finance'],['Buddy assigned & day-1 induction','Manager']];
-var ONB=[
-{c:11,done:[1,1,1,0,0,0,1,0,0]},
-{c:12,done:[1,1,0,0,0,0,0,0,0]}];
-var LEAVES=[
-{id:1,e:4,t:'Casual Leave',f:'2026-12-22',to:'2026-12-24',d:3,s:'Pending',r:'Family function'},
-{id:2,e:12,t:'Earned Leave',f:'2026-12-28',to:'2027-01-01',d:4,s:'Pending',r:'Travel home'},
-{id:3,e:7,t:'Sick Leave',f:'2026-12-14',to:'2026-12-15',d:2,s:'Approved',r:'Fever'},
-{id:4,e:19,t:'Casual Leave',f:'2026-12-30',to:'2026-12-30',d:1,s:'Pending',r:'Personal work'},
-{id:5,e:17,t:'Comp-off',f:'2026-12-21',to:'2026-12-21',d:1,s:'Pending',r:'Release weekend support'},
-{id:6,e:9,t:'Earned Leave',f:'2027-01-04',to:'2027-01-08',d:5,s:'Approved',r:'Vacation'},
-{id:7,e:2,t:'Restricted Holiday',f:'2026-12-24',to:'2026-12-24',d:1,s:'Approved',r:'Optional holiday'}];
-var HOLIDAYS=[['25-12-2026','Christmas'],['26-01-2027','Republic Day'],['15-08-2027','Independence Day'],['02-10-2027','Gandhi Jayanti']];
-var BENEFITS=[
-['Group health insurance','Family floater cover with cashless hospitals network.','Health'],
-['National Pension System (NPS)','Employer contribution option with tax-saving structure.','Retirement'],
-['Meal & food card','Monthly tax-efficient meal vouchers.','Allowance'],
-['Learning & certification budget','Annual fund for courses and certifications.','Growth'],
-['Wellness & counselling','Confidential counselling sessions and health check-ups.','Wellness'],
-['Transport & commute support','Cab pickup in Gurugram hub on selected shifts.','Allowance']];
-var NOTIFS=[
-{id:1,a:['admin','manager'],t:'Leave approvals waiting',m:'Leave requests are pending your decision.',v:'leave',b:'Review requests'},
-{id:2,a:['admin'],t:'Onboarding tasks due',m:'Tanvi Deshmukh joins on 04-01-2027 with pending document and background checks.',v:'onboarding',b:'Open onboarding'},
-{id:3,a:['admin'],t:'December 2026 payroll input cut-off',m:'Attendance and leave data lock in 4 days (simulated cycle).',v:'payroll',b:'View payroll'},
-{id:4,a:['employee','manager'],t:'Self-review due 24-12-2026',m:'Complete your Q3 FY 2026-27 self-review.',v:'performance',b:'Start review'},
-{id:5,a:['employee'],t:'Missed punch on 15-12-2026',m:'Raise a regularisation request so payroll counts the day.',v:'attendance',b:'Regularise'},
-{id:6,a:['employee'],t:'Confirm bank details',m:'Verify salary account before the payroll cut-off.',v:'portal',b:'Open my profile'},
-{id:7,a:['manager'],t:'Manager reviews pending',m:'Two team members are waiting for your performance review.',v:'performance',b:'Open reviews'},
-{id:8,a:['admin','manager','employee'],t:'Sample policy acknowledgement',m:'Read and acknowledge the sample hybrid-work guidelines.',v:'notifications',b:'Mark as read'}];
-var ANN=[
-['Welcome to SmartHR','This is a demonstration build of SmartHR for Josh Technology Group. All people, payroll figures and integrations shown are simulated.','Product team'],
-['Year-end appreciation week (sample)','Sample announcement to show how company-wide messages appear to every role.','HR team (sample)'],
-['Hybrid-work guidelines (sample)','Sample policy text. Acknowledge from your notifications.','HR team (sample)']];
-var ROLES={
-admin:{label:'HR Admin',who:4+0,name:'Priya Verma',idx:1,desc:'Full access to every module and payroll data.'},
-manager:{label:'Reporting Manager',name:'Aarav Sharma',idx:0,desc:'Team-scoped data, approvals and reviews. Salary hidden.'},
-employee:{label:'Employee',name:'Rohan Kapoor',idx:4,desc:'Mobile-first self-service for your own records.'}};
-var NAV=[
-['dashboard','Dashboard','grid',['admin','manager'],'Overview'],
-['portal','My portal','user',['employee'],'Overview'],
-['employees','Employees','users',['admin','manager'],'Core HR'],
-['recruitment','Recruitment','briefcase',['admin'],'Core HR'],
-['onboarding','Onboarding','clipboard',['admin'],'Core HR'],
-['attendance','Attendance','clock',['admin','manager','employee'],'Time & pay'],
-['leave','Leave','calendar',['admin','manager','employee'],'Time & pay'],
-['payroll','Payroll','wallet',['admin'],'Time & pay'],
-['performance','Performance','target',['admin','manager','employee'],'Growth'],
-['benefits','Benefits','heart',['admin','manager','employee'],'Growth'],
-['analytics','Analytics & reports','chart',['admin','manager'],'Insights'],
-['notifications','Notifications','bell',['admin','manager','employee'],'Insights'],
-['company','Company profile','building',['admin','manager','employee'],'Organisation'],
-['roadmap','Roadmap & integrations','route',['admin','manager'],'Organisation'],
-['security','Access & security','shield',['admin'],'Organisation']];
-var HELP={
-dashboard:'Your summary page. KPI tiles show today\u2019s attendance, open roles and approvals waiting. The integration strip shows how recruitment, core HR, attendance and payroll share one record (simulated).',
-portal:'Everything you need on a phone: check in, apply for leave, see your payslip and finish tasks. Notifications link straight to the screen where you act.',
-employees:'Search and filter the demo directory. Select a row to open a profile with leave balance, attendance and performance. Managers only see their own department.',
-recruitment:'Move candidates through stages. When an offer is accepted, SmartHR creates the employee record, onboarding checklist, payroll draft and attendance profile in one step (simulated).',
-onboarding:'Each new joiner has a checklist shared between HR, IT, Finance, the manager and the candidate. Tick a task to update progress.',
-attendance:'Today\u2019s status for the team, weekly trend and your own check-in. Hybrid location is a sample setting.',
-leave:'Apply for leave and approve requests. Balances update automatically. Approved leave feeds attendance and payroll (simulated).',
-payroll:'Illustrative payroll summary in INR. Formulas are placeholders, not tax or statutory advice.',
-performance:'Review cycle Q3 FY 2026-27 (sample). See ratings, goal progress and review status.',
-benefits:'Sample benefits. Enrol or opt out; changes show in your portal.',
-analytics:'Workforce analytics on the 20 demo employee records and sample hiring data.',
-notifications:'Smart notifications link to the exact screen needed to act. Announcements appear below.',
-company:'Organisation facts supported by the assignment. Everything else is marked as not provided.',
-roadmap:'The three-phase roadmap from the HRMM504 assignment and the status of each integration.',
-security:'Role matrix, data masking and a sample audit trail.'};
+function showPage(page){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let label=document.querySelector('[data-page="'+page+'"]').innerText.trim();document.getElementById('crumb').textContent=label;document.getElementById('sidebar').classList.remove('open');if(page==='employees')renderEmployees();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function openModal(){document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
+function initials(n){return n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase()}
+function renderEmployees(){let q=(document.getElementById('empSearch')?.value||'').toLowerCase(),d=document.getElementById('deptFilter')?.value||'';let list=employees.filter(e=>(e.name+' '+e.role+' '+e.id).toLowerCase().includes(q)&&(!d||e.dept===d));document.getElementById('employeeGrid').innerHTML=list.map(e=>`<div class="emp-card"><div class="emp-top"><div class="avatar">${initials(e.name)}</div><div><h4>${e.name}</h4><small>${e.role}</small></div></div><div class="emp-meta"><span>${e.id}</span><span>${e.dept}</span></div><div style="margin-top:12px;font-size:11px;color:#77839a">${e.email}</div><div style="margin-top:12px"><span class="pill">${e.status}</span> <button class="btn secondary" style="float:right;padding:6px 9px" onclick="viewProfile('${e.id}')">View profile</button></div></div>`).join('')||'<p class="emptyhint">No matching employees found.</p>'}
+function viewProfile(id){let e=employees.find(x=>x.id===id);if(!e)return;document.getElementById('profileContent').innerHTML=`<div class="person" style="margin-bottom:18px"><div class="avatar">${initials(e.name)}</div><div><b>${e.name}</b><small>${e.role}</small></div></div><div class="formgrid"><div><div class="sub">Employee ID</div><b>${e.id}</b></div><div><div class="sub">Department</div><b>${e.dept}</b></div><div><div class="sub">Work email</div><b>${e.email}</b></div><div><div class="sub">Employment status</div><b>${e.status}</b></div></div><p class="emptyhint" style="margin-top:18px">Profile details shown are fictional demonstration data.</p>`;document.getElementById('profileModal').classList.add('show')}
+function addEmployee(){let name=document.getElementById('newName').value.trim();if(!name){notify('Please enter the employee name.');return}let id='EMP-'+String(250+employees.length-6).padStart(4,'0');employees.unshift({name,id,role:document.getElementById('newRole').value||'Team member',dept:document.getElementById('newDept').value,email:document.getElementById('newEmail').value||'Not provided',status:'Active'});document.getElementById('totalEmployees').textContent=248+(employees.length-6);closeModal();renderEmployees();['newName','newRole','newEmail'].forEach(x=>document.getElementById(x).value='');notify(name+' added to the demo directory.')}
+function approve(btn){let row=btn.closest('tr');row.lastElementChild.innerHTML='<span class="pill">Approved</span>';let n=document.getElementById('pendingCount');n.textContent=Math.max(0,Number(n.textContent)-1);notify('Leave request approved in demo.')}
+function reject(btn){btn.closest('tr').lastElementChild.innerHTML='<span class="pill" style="background:#fff0f1;color:#c84c59">Declined</span>';let n=document.getElementById('pendingCount');n.textContent=Math.max(0,Number(n.textContent)-1);notify('Leave request declined in demo.')}
+let checked=false;function toggleClock(){checked=!checked;document.getElementById('clockBtn').textContent=checked?'Check out':'Check in';notify(checked?'Demo check-in recorded.':'Demo check-out recorded.')}
+function tick(){let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('clockDate').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}tick();setInterval(tick,1000);
+function publishAnnouncement(){let title=document.getElementById('annTitle').value.trim(),body=document.getElementById('annBody').value.trim();if(!title||!body){notify('Add a title and message before publishing.');return}let box=document.createElement('div');box.className='announcement';box.innerHTML='<span class="eyebrow">'+document.getElementById('audience').value+' · Just now</span><h4></h4><p></p>';box.querySelector('h4').textContent=title;box.querySelector('p').textContent=body;document.getElementById('announcements').prepend(box);document.getElementById('annTitle').value='';document.getElementById('annBody').value='';notify('Announcement published to this demo workspace.')}
+function newAnnouncement(){document.getElementById('annTitle').focus();showPage('communication')}
+document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){showPage('employees');document.getElementById('empSearch').value=e.target.value;renderEmployees()}});
+renderEmployees();
 
-var S={role:null,view:'dashboard',q:'',dept:'All',drawer:null,menu:false,help:false,
-  leaves:LEAVES.slice(),cands:CANDS.slice(),onb:ONB.slice(),notifs:NOTIFS.map(function(n){return Object.assign({read:false},n)}),
-  log:[['Core HR','Employee record JTG-EMP-1021 created from accepted offer (simulated)','16-12-2026 10:12'],['Payroll','Draft salary structure created for JTG-EMP-1021 (simulated)','16-12-2026 10:12'],['Attendance','Shift and Gurugram office profile assigned (simulated)','16-12-2026 10:13'],['IT','Laptop and email request raised (simulated)','16-12-2026 10:13']],
-  chk:{i:null,o:null},mask:false,ben:{0:true,1:false,2:true,3:false,4:true,5:false},tab:'all',audit:[]};
-S.audit=[['16-12-2026 09:41','Priya Verma','Viewed payroll summary'],['16-12-2026 09:12','Aarav Sharma','Approved leave request #3'],['15-12-2026 18:02','Priya Verma','Exported attendance report'],['15-12-2026 11:30','Ishita Chawla','Updated onboarding task'],['14-12-2026 16:48','Karan Patel','Role change request (sample)']];
-
-/* ---------- helpers ---------- */
-var me=function(){return EMPS[ROLES[S.role].idx]};
-var can=function(v){return NAV.some(function(n){return n[0]===v&&n[3].indexOf(S.role)>-1})};
-var scope=function(){var m=me();return S.role==='admin'?EMPS:S.role==='manager'?EMPS.filter(function(e){return e.dept===m.dept}):[m]};
-var pill=function(t,k){return '<span class="pill '+(k||'')+'">'+esc(t)+'</span>'};
-var sim='<span class="sim">Simulated</span>',smp='<span class="sim">Sample data</span>';
-var initials=function(n){return n.split(' ').map(function(x){return x[0]}).join('').slice(0,2)};
-var av=function(e){return '<span class="av" style="background:'+COLORS[e.i%COLORS.length]+'">'+initials(e.name)+'</span>'};
-var who=function(e,sub){return '<span class="who">'+av(e)+'<span><b>'+esc(e.name)+'</b><small>'+esc(sub||e.title)+'</small></span></span>'};
-var card=function(h,b,x){return '<section class="card"><div class="ch"><h2>'+h+'</h2>'+(x||'')+'</div>'+b+'</section>'};
-var ph=function(t,sub,r){return '<div class="ph"><div><h1>'+t+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div><div>'+(r||'')+'</div></div>'};
-var kpi=function(l,v,s){return '<div class="card kpi"><div class="l">'+l+'</div><div class="v num">'+v+'</div><div class="s">'+s+'</div></div>'};
-var hb=function(rows,max){max=max||Math.max.apply(null,rows.map(function(r){return r[1]}))||1;return rows.map(function(r){return '<div class="hb"><span>'+esc(r[0])+'</span><span class="t"><i style="width:'+Math.round(r[1]/max*100)+'%"></i></span><b class="num">'+r[1]+'</b></div>'}).join('')};
-var prog=function(p){return '<div class="prog" title="'+p+'%"><i style="width:'+p+'%"></i></div>'};
-function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(function(){t.hidden=true},2400)}
-function balances(e){var u=(e.i*3)%6;return {CL:[12,12-(u%5)],SL:[7,7-(e.i%3)],EL:[18,18-(u+e.i%4)]}}
-function pay(e){var g=e.ctc*100000/12,b=g*.4,h=b*.5,sp=g-b-h,pf=Math.min(b*.12,1800),rate=e.ctc<10?.03:e.ctc<20?.08:e.ctc<35?.13:.18,tds=g*rate;return {g:g,b:b,h:h,sp:sp,pf:pf,tds:tds,net:g-pf-tds}}
-function tenure(e){var y=(TODAY-new Date(e.joined))/31557600000;return y.toFixed(1)+' yrs'}
-function pending(){var s=scope().map(function(e){return e.i});return S.leaves.filter(function(l){return l.s==='Pending'&&s.indexOf(l.e)>-1&&(S.role!=='employee')})}
-function unread(){return S.notifs.filter(function(n){return !n.read&&n.a.indexOf(S.role)>-1}).length}
-
-function line(vals,labels,o){o=o||{};var W=420,H=170,L=30,R=14,T=18,B=26,mn=o.min,mx=o.max,n=vals.length;
-  var x=function(i){return L+(W-L-R)*i/(n-1)},y=function(v){return T+(H-T-B)*(1-(v-mn)/(mx-mn))};
-  var pts=vals.map(function(v,i){return x(i)+','+y(v)}).join(' ');
-  var g='';[mn,(mn+mx)/2,mx].forEach(function(t){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t)+'" y2="'+y(t)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-5)+'" y="'+(y(t)+3)+'" text-anchor="end">'+(Math.round(t*10)/10)+'</text>'});
-  var lab=labels.map(function(l,i){return '<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+l+'</text>'}).join('');
-  var last=n-1;
-  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.alt||'Trend chart')+'">'+g+'<polygon points="'+x(0)+','+y(mn)+' '+pts+' '+x(last)+','+y(mn)+'" fill="var(--accent)" fill-opacity=".12"/><polyline points="'+pts+'" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>'+vals.map(function(v,i){return '<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===last?4.5:2.5)+'" fill="'+(i===last?'var(--accent)':'var(--surface)')+'" stroke="var(--accent)" stroke-width="1.5"/>'}).join('')+'<text class="vt" x="'+x(last)+'" y="'+(y(vals[last])-9)+'" text-anchor="end">'+vals[last]+(o.suf||'')+'</text>'+lab+'</svg>'}
-function donut(parts){var tot=parts.reduce(function(a,p){return a+p[1]},0),acc=0,st=[];parts.forEach(function(p){var s=acc/tot*100;acc+=p[1];st.push(p[2]+' '+s+'% '+(acc/tot*100)+'%')});return '<div class="donut" style="background:conic-gradient('+st.join(',')+')"><div><span>'+tot+'<small>employees</small></span></div></div>'}
-
-/* ---------- views ---------- */
-var V={};
-V.dashboard=function(){
-  var sc=scope(),cnt={P:0,W:0,L:0,T:0};sc.forEach(function(e){cnt[ATT[e.i]]++});
-  var openRoles=JOBS.reduce(function(a,j){return a+j.n},0),pend=pending().length;
-  var bydept=DEPTS.map(function(d){return [d,sc.filter(function(e){return e.dept===d}).length]}).filter(function(r){return r[1]>0}).sort(function(a,b){return b[1]-a[1]});
-  var nt=S.notifs.filter(function(n){return n.a.indexOf(S.role)>-1}).slice(0,4);
-  var flow=[['Recruitment','Offer accepted \u2192 employee record'],['Core HR','Single source of truth'],['Attendance','Shift & leave sync'],['Payroll','Inputs from attendance & leave']];
-  return ph('Good '+(TODAY.getHours()<12?'morning':TODAY.getHours()<17?'afternoon':'evening')+', '+esc(me().name.split(' ')[0]),
-    'Workforce overview for '+(S.role==='admin'?'Josh Technology Group':esc(me().dept)+' team')+' \u00B7 '+fmtD(TODAY)+' \u00B7 Gurugram, Haryana',smp)+
-  '<div class="grid kpis">'+kpi(S.role==='admin'?'Employees (demo records)':'Team members',sc.length,'Fictional demonstration profiles')+kpi('Present today',cnt.P+cnt.W+cnt.T,cnt.W+' work from home \u00B7 '+cnt.T+' late')+kpi('On leave',cnt.L,'Today')+kpi('Open positions',openRoles,JOBS.length+' roles in recruitment')+kpi('Approvals waiting',pend,'Leave requests')+'</div>'+
-  '<div class="grid g2" style="margin-top:14px">'+
-  card('Headcount by department',hb(bydept))+
-  card('Attendance today','<div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">'+donut([['Office',cnt.P,'var(--c1)'],['WFH',cnt.W,'var(--c3)'],['Leave',cnt.L,'var(--c2)'],['Late',cnt.T,'var(--c4)']])+'<div class="leg"><span><i style="background:var(--c1)"></i>Office '+cnt.P+'</span><span><i style="background:var(--c3)"></i>Work from home '+cnt.W+'</span><span><i style="background:var(--c2)"></i>On leave '+cnt.L+'</span><span><i style="background:var(--c4)"></i>Late check-in '+cnt.T+'</span></div></div>')+'</div>'+
-  '<div class="grid g2" style="margin-top:14px">'+
-  card('Smart notifications','<div class="list">'+nt.map(notifRow).join('')+'</div>','<button class="btn sm" data-act="nav" data-v="notifications">View all</button>')+
-  card('Announcements','<div class="list">'+ANN.map(annRow).join('')+'</div>')+'</div>'+
-  '<div class="card" style="margin-top:14px"><div class="ch"><h2>One record across modules</h2>'+sim+'</div><p class="muted" style="margin:0 0 12px">SmartHR addresses the assignment\u2019s integration pain point: an accepted offer flows into core HR, attendance and payroll without re-entry.</p><div class="flow">'+flow.map(function(f,i){return '<div class="node"><b>'+f[0]+'</b><small class="muted">'+f[1]+'</small><div style="margin-top:6px">'+pill('Sync OK (simulated)','good')+'</div></div>'+(i<3?'<span class="arrow">\u2192</span>':'')}).join('')+'</div></div>';
-};
-function notifRow(n){return '<div class="row'+(n.read?'':' unread')+'"><div class="grow"><b>'+esc(n.t)+'</b><div class="muted">'+esc(n.m)+'</div><div class="acts"><button class="btn sm" data-act="notif" data-id="'+n.id+'" data-v="'+n.v+'">'+esc(n.b)+'</button></div></div></div>'}
-function annRow(a){return '<div class="row"><div class="grow"><b>'+esc(a[0])+'</b><div class="muted">'+esc(a[1])+'</div><small class="muted">'+esc(BRAND)+' \u00B7 '+esc(a[2])+'</small></div></div>'}
-
-V.portal=function(){
-  var e=me(),b=balances(e),p=pay(e),c=S.chk;
-  return ph('Hello, '+esc(e.name.split(' ')[0]),esc(BRAND)+' \u00B7 '+esc(e.id)+' \u00B7 '+esc(e.title),smp)+
-  '<div class="grid g2">'+
-  card('Today','<p class="muted" style="margin:0 0 10px">'+fmtD(TODAY)+' \u00B7 Gurugram office (sample geofence)</p><div class="acts" style="margin:0 0 10px"><button class="btn pri" data-act="chk" data-k="i"'+(c.i?' disabled':'')+'>Check in</button><button class="btn" data-act="chk" data-k="o"'+(!c.i||c.o?' disabled':'')+'>Check out</button></div><div>'+(c.i?pill('In '+c.i,'good'):pill('Not checked in'))+' '+(c.o?pill('Out '+c.o,'info'):'')+'</div>')+
-  card('Quick actions','<div class="qa"><button data-act="nav" data-v="leave">'+ico('calendar')+'Apply leave</button><button data-act="nav" data-v="attendance">'+ico('clock')+'Attendance</button><button data-act="nav" data-v="performance">'+ico('target')+'My goals</button><button data-act="nav" data-v="benefits">'+ico('heart')+'Benefits</button></div>')+'</div>'+
-  '<div class="grid g2" style="margin-top:14px">'+
-  card('Leave balance','<div class="ringrow"><div class="ring"><div class="v num">'+b.CL[1]+'</div><small class="muted">Casual of '+b.CL[0]+'</small></div><div class="ring"><div class="v num">'+b.SL[1]+'</div><small class="muted">Sick of '+b.SL[0]+'</small></div><div class="ring"><div class="v num">'+b.EL[1]+'</div><small class="muted">Earned of '+b.EL[0]+'</small></div></div><p class="muted" style="margin:10px 0 0;font-size:.78rem">Sample leave policy for demonstration.</p>')+
-  card('Latest payslip \u00B7 November 2026','<dl class="dl"><dt>Gross</dt><dd class="num">'+inr(p.g)+'</dd><dt>PF (illustrative)</dt><dd class="num">'+inr(p.pf)+'</dd><dt>TDS (placeholder)</dt><dd class="num">'+inr(p.tds)+'</dd><dt><b>Net pay</b></dt><dd class="num"><b>'+inr(p.net)+'</b></dd></dl>','<span class="sim">Simulated payroll</span>')+'</div>'+
-  '<div class="grid g2" style="margin-top:14px">'+card('For you','<div class="list">'+S.notifs.filter(function(n){return n.a.indexOf('employee')>-1}).slice(0,3).map(notifRow).join('')+'</div>')+card('Announcements','<div class="list">'+ANN.map(annRow).join('')+'</div>')+'</div>';
-};
-
-V.employees=function(){
-  var depts=DEPTS.filter(function(d){return scope().some(function(e){return e.dept===d})});
-  return ph('Employees','Core HR directory. Fictional demonstration identities, not verified employees of Josh Technology Group.',smp)+
-  '<div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><input class="fld" id="q" placeholder="Search name, ID or title" value="'+esc(S.q)+'" style="flex:1;min-width:180px" aria-label="Search employees"><select class="sel" id="deptSel" aria-label="Department"><option>All</option>'+depts.map(function(d){return '<option'+(S.dept===d?' selected':'')+'>'+esc(d)+'</option>'}).join('')+'</select></div><div id="empTbl">'+empTable()+'</div></div>';
-};
-function empTable(){var q=S.q.toLowerCase();var rows=scope().filter(function(e){return (S.dept==='All'||e.dept===S.dept)&&(!q||(e.name+e.id+e.title).toLowerCase().indexOf(q)>-1)});
-  return '<div class="tw"><table><thead><tr><th>Employee</th><th>ID</th><th>Department</th><th>Work mode</th><th>Joined</th><th class="r">Annual CTC</th></tr></thead><tbody>'+(rows.map(function(e){return '<tr class="click" data-act="emp" data-i="'+e.i+'"><td>'+who(e)+'</td><td class="num">'+e.id+'</td><td>'+esc(e.dept)+'</td><td>'+esc(e.mode)+'</td><td class="num">'+fmt(e.joined)+'</td><td class="r num">'+(canSalary()?inr(e.ctc*100000):'Restricted')+'</td></tr>'}).join('')||'<tr><td colspan="6" class="muted">No matching employees.</td></tr>')+'</tbody></table></div>'}
-var canSalary=function(){return S.role==='admin'&&!S.mask||S.role==='employee'&&false};
-
-V.recruitment=function(){
-  var jobsHtml='<div class="tw"><table><thead><tr><th>Role</th><th>Department</th><th class="r">Openings</th><th>Indicative range</th><th class="r">Candidates</th></tr></thead><tbody>'+JOBS.map(function(j){return '<tr><td><b>'+esc(j.t)+'</b></td><td>'+esc(j.d)+'</td><td class="r num">'+j.n+'</td><td class="num">'+j.ctc+'</td><td class="r num">'+S.cands.filter(function(c){return c.job===j.id}).length+'</td></tr>'}).join('')+'</tbody></table></div>';
-  var board='<div class="kan">'+STAGES.map(function(st,si){var cs=S.cands.filter(function(c){return c.st===si});return '<div class="col"><h3><span>'+st+'</span><span class="num">'+cs.length+'</span></h3>'+cs.map(function(c){var j=JOBS.filter(function(x){return x.id===c.job})[0];return '<div class="cand"><b>'+esc(c.n)+'</b><small class="muted">'+esc(j.t)+' \u00B7 '+c.exp+'</small><div style="margin:5px 0">'+pill(c.src)+'</div><div class="acts">'+(si>0&&si<4?'<button class="btn sm" data-act="mv" data-id="'+c.id+'" data-d="-1">Back</button>':'')+(si<2?'<button class="btn sm pri" data-act="mv" data-id="'+c.id+'" data-d="1">Advance</button>':'')+(si===2?'<button class="btn sm pri" data-act="mv" data-id="'+c.id+'" data-d="1">Extend offer</button>':'')+(si===3?'<button class="btn sm pri" data-act="accept" data-id="'+c.id+'">Offer accepted</button>':'')+(si===4?pill(c.emp,'good'):'')+'</div></div>'}).join('')+'</div>'}).join('')+'</div>';
-  return ph('Recruitment','Candidate pipeline for open roles. Accepting an offer starts onboarding, payroll and attendance setup automatically.',smp+' '+sim)+
-  card('Pipeline',board,'<small class="muted">Sources labelled \u201Csimulated feed\u201D are not live connections to Pod.ai</small>')+
-  '<div class="grid g2" style="margin-top:14px">'+card('Open roles',jobsHtml)+card('Integration events '+sim,'<div class="list">'+S.log.map(function(l){return '<div class="row"><div class="grow"><b>'+esc(l[0])+'</b><div class="muted">'+esc(l[1])+'</div><small class="muted">'+l[2]+'</small></div></div>'}).join('')+'</div>')+'</div>';
-};
-
-V.onboarding=function(){
-  return ph('Digital onboarding','Shared checklist across HR, IT, Finance, the manager and the new joiner.',smp)+
-  '<div class="grid g2">'+S.onb.map(function(o,oi){var c=S.cands.filter(function(x){return x.id===o.c})[0],j=JOBS.filter(function(x){return x.id===c.job})[0],n=o.done.reduce(function(a,b){return a+b},0),p=Math.round(n/TASKS.length*100);
-    return card(esc(c.n)+' <small class="muted" style="font-weight:400">\u00B7 '+esc(j.t)+'</small>',
-    '<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div style="flex:1">'+prog(p)+'</div><b class="num">'+p+'%</b></div><p class="muted" style="margin:0 0 8px">'+c.emp+' \u00B7 Joining '+fmt(c.join)+'</p><div class="list">'+TASKS.map(function(t,ti){return '<label class="row" style="align-items:center;cursor:pointer"><input type="checkbox" data-act="task" data-o="'+oi+'" data-t="'+ti+'"'+(o.done[ti]?' checked':'')+'><span class="grow" style="'+(o.done[ti]?'text-decoration:line-through;color:var(--muted)':'')+'">'+esc(t[0])+'</span>'+pill(t[1])+'</label>'}).join('')+'</div>')}).join('')+'</div>'+
-  '<p class="note" style="margin-top:14px"><b>Sensitive identity documents</b> are not collected in this demo. A production build would use encrypted storage and masked display.</p>';
-};
-
-V.attendance=function(){
-  var sc=scope(),e=me();
-  var self=S.role==='employee';
-  return ph('Time & attendance',self?'Your attendance for the month':'Today\u2019s attendance and weekly trend',smp)+
-  '<div class="grid g2">'+card('Last 7 working days','<p class="muted" style="margin:0 0 6px">Attendance rate, %</p>'+line([93,95,94,96,92,88,95],['Mon','Tue','Wed','Thu','Fri','Mon','Tue'],{min:80,max:100,suf:'%',alt:'Attendance rate for the last seven working days'}))+
-  card('Check in / out','<p class="muted" style="margin:0 0 10px">Gurugram hub (sample geofence). Hybrid policy is a sample setting.</p><div class="acts" style="margin:0 0 10px"><button class="btn pri" data-act="chk" data-k="i"'+(S.chk.i?' disabled':'')+'>Check in</button><button class="btn" data-act="chk" data-k="o"'+(!S.chk.i||S.chk.o?' disabled':'')+'>Check out</button></div>'+(S.chk.i?pill('In '+S.chk.i,'good'):pill('Not checked in'))+' '+(S.chk.o?pill('Out '+S.chk.o,'info'):'')+'<p class="muted" style="margin:12px 0 0;font-size:.8rem">Missed a punch? Request regularisation from your notifications.</p>')+'</div>'+
-  '<div class="card" style="margin-top:14px"><div class="ch"><h2>'+(self?'My status today':'Team status today')+'</h2></div><div class="tw"><table><thead><tr><th>Employee</th><th>Department</th><th>Status</th></tr></thead><tbody>'+sc.map(function(x){var s=ATT[x.i];return '<tr><td>'+who(x)+'</td><td>'+esc(x.dept)+'</td><td>'+pill(ATTL[s],s==='P'?'good':s==='L'?'warn':s==='T'?'bad':'info')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
-};
-
-V.leave=function(){
-  var s=scope().map(function(e){return e.i}),rows=S.leaves.filter(function(l){return s.indexOf(l.e)>-1}).sort(function(a,b){return b.id-a.id});
-  var e=me(),b=balances(e);
-  var form='<form id="leaveForm" style="display:grid;gap:10px"><label>Leave type<select class="fld" id="lt" style="width:100%"><option>Casual Leave</option><option>Sick Leave</option><option>Earned Leave</option><option>Comp-off</option><option>Restricted Holiday</option></select></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>From<input class="fld" type="date" id="lf" required style="width:100%"></label><label>To<input class="fld" type="date" id="lto" required style="width:100%"></label></div><label>Reason<input class="fld" id="lr" placeholder="Short reason" style="width:100%"></label><button class="btn pri" type="submit" style="justify-content:center">Submit request</button></form>';
-  return ph('Leave management',S.role==='employee'?'Apply for leave and track your requests.':'Approve requests and review team leave.',smp)+
-  '<div class="grid g2">'+card('Apply for leave',form,'<small class="muted">Balance: CL '+b.CL[1]+' \u00B7 SL '+b.SL[1]+' \u00B7 EL '+b.EL[1]+'</small>')+card('Holiday calendar','<div class="list">'+HOLIDAYS.map(function(h){return '<div class="row"><b class="num" style="min-width:96px">'+h[0]+'</b><span>'+h[1]+'</span></div>'}).join('')+'</div><p class="muted" style="margin:8px 0 0;font-size:.78rem">Sample holiday list; not the company\u2019s official calendar.</p>')+'</div>'+
-  '<div class="card" style="margin-top:14px"><div class="ch"><h2>Requests</h2></div><div class="tw"><table><thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th class="r">Days</th><th>Status</th><th></th></tr></thead><tbody>'+(rows.map(function(l){var x=EMPS[l.e];return '<tr><td>'+who(x,l.r)+'</td><td>'+esc(l.t)+'</td><td class="num">'+fmt(l.f)+(l.f!==l.to?' \u2192 '+fmt(l.to):'')+'</td><td class="r num">'+l.d+'</td><td>'+pill(l.s,l.s==='Approved'?'good':l.s==='Rejected'?'bad':'warn')+'</td><td>'+(l.s==='Pending'&&S.role!=='employee'?'<button class="btn sm pri" data-act="lv" data-id="'+l.id+'" data-s="Approved">Approve</button> <button class="btn sm bad" data-act="lv" data-id="'+l.id+'" data-s="Rejected">Reject</button>':'')+'</td></tr>'}).join('')||'<tr><td colspan="6" class="muted">No leave requests yet.</td></tr>')+'</tbody></table></div></div>';
-};
-
-V.payroll=function(){
-  var sc=EMPS,t=sc.reduce(function(a,e){var p=pay(e);a.g+=p.g;a.n+=p.net;a.d+=p.pf+p.tds;return a},{g:0,n:0,d:0});
-  var m=S.mask;
-  return ph('Payroll summary \u00B7 December 2026','Illustrative cycle for demonstration. '+esc(BRAND),sim+' '+smp)+
-  '<div class="note" style="margin-bottom:14px"><b>Simulated payroll.</b> Salary components, PF and TDS use placeholder formulas and are not statutory or tax advice. No connection to JTG HRMS or any payroll system exists in this demo.</div>'+
-  '<div class="grid kpis">'+kpi('Gross payout',m?'\u2022\u2022\u2022\u2022':inr(t.g),'20 demo employees')+kpi('Deductions',m?'\u2022\u2022\u2022\u2022':inr(t.d),'PF + TDS (illustrative)')+kpi('Net payout',m?'\u2022\u2022\u2022\u2022':inr(t.n),'Draft cycle')+kpi('Cycle status','Draft','Attendance sync: simulated')+'</div>'+
-  '<div class="card" style="margin-top:14px"><div class="ch"><h2>Employee payroll</h2><button class="btn sm" data-act="mask">'+(m?'Show amounts':'Mask amounts')+'</button></div><div class="tw"><table><thead><tr><th>Employee</th><th class="r">Basic</th><th class="r">HRA</th><th class="r">Special allowance</th><th class="r">Gross</th><th class="r">PF</th><th class="r">TDS (est.)</th><th class="r">Net</th></tr></thead><tbody>'+sc.map(function(e){var p=pay(e),f=function(v){return m?'\u2022\u2022\u2022\u2022':inr(v)};return '<tr><td>'+who(e,e.id)+'</td><td class="r num">'+f(p.b)+'</td><td class="r num">'+f(p.h)+'</td><td class="r num">'+f(p.sp)+'</td><td class="r num">'+f(p.g)+'</td><td class="r num">'+f(p.pf)+'</td><td class="r num">'+f(p.tds)+'</td><td class="r num"><b>'+f(p.net)+'</b></td></tr>'}).join('')+'</tbody></table></div></div>';
-};
-
-V.performance=function(){
-  var sc=scope(),b={'Outstanding (4.5+)':0,'Exceeds (4.0\u20134.4)':0,'Meets (3.5\u20133.9)':0,'Needs improvement (<3.5)':0};
-  sc.forEach(function(e){var r=e.rating;b[r>=4.5?'Outstanding (4.5+)':r>=4?'Exceeds (4.0\u20134.4)':r>=3.5?'Meets (3.5\u20133.9)':'Needs improvement (<3.5)']++});
-  var G={'Engineering':['Cut API p95 latency by 20%','Ship two roadmap releases'],'Human Resources':['Reduce time-to-onboard to 5 days','Launch pulse survey'],'Quality Assurance':['Raise automation coverage to 70%','Reduce escaped defects'],'default':['Deliver quarterly objectives','Complete one learning certification']};
-  var self=S.role==='employee',e=me(),goals=G[e.dept]||G['default'];
-  return ph('Performance','Review cycle Q3 FY 2026-27 \u00B7 ratings and goals are sample data',smp)+
-  (self?'<div class="grid g2">'+card('My goals','<div class="list">'+goals.map(function(g,i){return '<div class="row"><div class="grow"><b>'+esc(g)+'</b>'+prog(e.goal-i*12)+'</div><b class="num">'+(e.goal-i*12)+'%</b></div>'}).join('')+'</div>')+card('My review','<dl class="dl"><dt>Status</dt><dd>'+pill(e.review,e.review==='Completed'?'good':'warn')+'</dd><dt>Due</dt><dd class="num">24-12-2026</dd><dt>Latest rating</dt><dd class="num">'+e.rating+' / 5</dd></dl>')+'</div>':
-  '<div class="grid g2">'+card('Rating distribution',hb(Object.keys(b).map(function(k){return [k,b[k]]})))+card('Review status','<div class="list">'+['Completed','Manager review pending','Self-review pending'].map(function(s){return '<div class="row"><span class="grow">'+s+'</span><b class="num">'+sc.filter(function(e){return e.review===s}).length+'</b></div>'}).join('')+'</div>')+'</div>'+
-  '<div class="card" style="margin-top:14px"><div class="ch"><h2>Team performance</h2></div><div class="tw"><table><thead><tr><th>Employee</th><th>Goal progress</th><th class="r">Rating</th><th>Review</th></tr></thead><tbody>'+sc.map(function(x){return '<tr><td>'+who(x)+'</td><td style="min-width:140px"><div style="display:flex;gap:8px;align-items:center"><div style="flex:1">'+prog(x.goal)+'</div><span class="num">'+x.goal+'%</span></div></td><td class="r num">'+x.rating+'</td><td>'+pill(x.review,x.review==='Completed'?'good':'warn')+'</td></tr>'}).join('')+'</tbody></table></div></div>');
-};
-
-V.benefits=function(){
-  return ph('Employee benefits','Sample benefits for demonstration. Not the company\u2019s actual benefit plans.',smp)+
-  '<div class="grid g3">'+BENEFITS.map(function(b,i){return '<div class="card"><div class="ch"><h3>'+esc(b[0])+'</h3>'+pill(b[2],'info')+'</div><p class="muted" style="margin:8px 0 12px">'+esc(b[1])+'</p><button class="btn sm '+(S.ben[i]?'':'pri')+'" data-act="ben" data-i="'+i+'">'+(S.ben[i]?'Enrolled \u00B7 opt out':'Enrol')+'</button></div>'}).join('')+'</div>';
-};
-
-V.analytics=function(){
-  var sc=scope(),bd=DEPTS.map(function(d){return [d,sc.filter(function(e){return e.dept===d}).length]}).filter(function(r){return r[1]>0});
-  var ten=[['< 2 years',0],['2\u20134 years',0],['4+ years',0]];sc.forEach(function(e){var y=(TODAY-new Date(e.joined))/31557600000;ten[y<2?0:y<4?1:2][1]++});
-  var f=[['Applied',148],['Screened',62],['Interviewed',28],['Offered',9],['Joined',6]];
-  var sal=bd.map(function(r){var es=sc.filter(function(e){return e.dept===r[0]});return [r[0],Math.round(es.reduce(function(a,e){return a+e.ctc},0)/es.length)]});
-  return ph('Workforce analytics & reports','Department-wise insights from the demo records and sample hiring data',smp)+
-  '<div class="card" style="margin-bottom:14px"><div class="ch"><h2>Report header</h2></div><dl class="dl"><dt>Report</dt><dd>Workforce summary</dd><dt>Prepared for</dt><dd>'+esc(BRAND)+'</dd><dt>Generated</dt><dd class="num">'+fmtD(TODAY)+'</dd><dt>Basis</dt><dd>Fictional demonstration data</dd></dl></div>'+
-  '<div class="grid g2">'+card('Headcount by department',hb(bd))+card('Tenure bands',hb(ten))+
-  card('Hiring funnel (sample)',hb(f))+
-  card('Attrition rate, last 6 months (sample)','<p class="muted" style="margin:0 0 6px">% of headcount</p>'+line([1.2,0.9,1.4,1.1,0.8,1.0],['Jul','Aug','Sep','Oct','Nov','Dec'],{min:0.5,max:1.5,suf:'%',alt:'Attrition rate over six months'}))+
-  (S.role==='admin'&&!S.mask?card('Average CTC by department (\u20B9 lakh per annum)',hb(sal)):'')+'</div>';
-};
-
-V.notifications=function(){
-  var mine=S.notifs.filter(function(n){return n.a.indexOf(S.role)>-1});
-  return ph('Notifications & announcements','Each alert links to the screen where you can act.',smp)+
-  '<div class="grid g2">'+card('Smart notifications','<div class="list">'+mine.map(notifRow).join('')+'</div>','<button class="btn sm" data-act="readall">Mark all read</button>')+card('Announcements','<div class="list">'+ANN.map(annRow).join('')+'</div>')+'</div>';
-};
-
-V.company=function(){
-  var np='<span class="muted">Not provided in the assignment</span>';
-  return ph('Company profile',esc(BRAND),'')+
-  '<div class="grid g2">'+card('Organisation','<dl class="dl"><dt>Name</dt><dd>Josh Technology Group (JTG)</dd><dt>Industry</dt><dd>Information Technology</dd><dt>Location</dt><dd>Gurugram, Haryana, India</dd><dt>Application</dt><dd>SmartHR, Smart Human Resource Management Application</dd><dt>Employee count</dt><dd>'+np+'</dd><dt>Revenue</dt><dd>'+np+'</dd><dt>Address</dt><dd>'+np+'</dd><dt>Official contacts</dt><dd>'+np+'</dd></dl>')+
-  card('Current HR technology','<div class="list"><div class="row"><div class="grow"><b>JTG HRMS</b><div class="muted">Existing system. Primary use: recruitment and onboarding.</div></div>'+pill('Not connected','warn')+'</div><div class="row"><div class="grow"><b>Pod.ai</b><div class="muted">Existing system. Primary use: recruitment and onboarding.</div></div>'+pill('Not connected','warn')+'</div></div><p class="muted" style="margin:8px 0 0;font-size:.8rem">SmartHR makes no live connection to either system in this demo.</p>')+'</div>'+
-  card('Departments (demo structure)','<div class="grid g3" style="margin-top:2px">'+DEPTS.map(function(d){var h=EMPS[HEAD[d]];return '<div class="node"><b>'+esc(d)+'</b><small class="muted">'+EMPS.filter(function(e){return e.dept===d}).length+' demo employees \u00B7 Head: '+esc(h.name)+'</small></div>'}).join('')+'</div>','<span class="sim">Fictional structure</span>');
-};
-
-V.roadmap=function(){
-  var P=[['phase','Phase 1 \u00B7 Core foundation and high-priority features',['Integrated core HR, recruitment, attendance and payroll record','Mobile-first employee self-service','Digital onboarding and workflow automation','Time and attendance tracking','Role-based access and data security'],'In this demo'],
-  ['phase p2','Phase 2 \u00B7 Lifecycle expansion and analytics',['Performance management and employee benefits','Workforce analytics and reporting','Smart notifications and contextual help'],'Partly in this demo'],
-  ['phase p3','Phase 3 \u00B7 AI and workforce intelligence',['Attrition-risk signals','Skills and succession insights','Conversational HR assistant'],'Planned']];
-  return ph('Roadmap & integrations','Implementation roadmap from the HRMM504 assignment',smp)+
-  '<div class="grid g2">'+card('The two pain points','<div class="list"><div class="row"><div class="grow"><b>Poor system integration</b><div class="muted">One employee record flows between recruitment, attendance, payroll and core HR. See the integration events on the Recruitment page.</div></div></div><div class="row"><div class="grow"><b>Inadequate mobile functionality</b><div class="muted">Phone-first layout with bottom navigation, check-in, leave and payslip in the employee portal.</div></div></div></div>')+
-  card('Integration status','<div class="list">'+[['Recruitment \u2194 Core HR','Simulated sync',1],['Attendance \u2194 Payroll','Simulated sync',1],['Leave \u2194 Attendance','Simulated sync',1],['JTG HRMS connector','Not built',0],['Pod.ai connector','Not built',0]].map(function(r){return '<div class="row"><span class="grow">'+r[0]+'</span>'+pill(r[1],r[2]?'info':'warn')+'</div>'}).join('')+'</div>')+'</div>'+
-  '<div class="grid g3" style="margin-top:14px">'+P.map(function(p){return '<div class="card"><div class="'+p[0]+'"><h3>'+p[1]+'</h3>'+pill(p[3],p[3]==='Planned'?'':'info')+'<ul>'+p[2].map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div></div>'}).join('')+'</div>';
-};
-
-V.security=function(){
-  var mods=NAV.filter(function(n){return n[0]!=='portal'});
-  return ph('Access & security','Role-based access across modules',smp)+
-  '<div class="card"><div class="ch"><h2>Role matrix</h2></div><div class="tw"><table><thead><tr><th>Module</th>'+Object.keys(ROLES).map(function(r){return '<th>'+ROLES[r].label+'</th>'}).join('')+'</tr></thead><tbody>'+NAV.map(function(n){return '<tr><td>'+esc(n[1])+'</td>'+Object.keys(ROLES).map(function(r){return '<td>'+(n[3].indexOf(r)>-1?pill('Allowed','good'):pill('No access'))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>'+
-  '<div class="grid g2" style="margin-top:14px">'+card('Data protection controls','<div class="list"><div class="row"><div class="grow"><b>Salary masking</b><div class="muted">Hide pay values on screen.</div></div><button class="btn sm" data-act="mask">'+(S.mask?'Masked \u00B7 turn off':'Turn on')+'</button></div><div class="row"><div class="grow"><b>Designed with India\u2019s DPDP Act, 2023 in mind</b><div class="muted">Design intent only, not a compliance claim.</div></div></div><div class="row"><div class="grow"><b>Single sign-on and multi-factor</b><div class="muted">Planned for production. This demo has no real authentication.</div></div></div></div>')+
-  card('Audit trail (sample)','<div class="list">'+S.audit.map(function(a){return '<div class="row"><small class="num muted" style="min-width:110px">'+a[0]+'</small><div class="grow"><b>'+esc(a[1])+'</b><div class="muted">'+esc(a[2])+'</div></div></div>'}).join('')+'</div>')+'</div>';
-};
-
-/* ---------- shell ---------- */
-function drawerHtml(){
-  if(!S.drawer&&!S.help)return '';
-  if(S.help)return '<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-label="Help"><div class="ch" style="margin-bottom:14px"><h2>Help for this page</h2><button class="ib" data-act="close" aria-label="Close">'+ico('x')+'</button></div><p>'+esc(HELP[S.view])+'</p><p class="note">Demo only. All data on this site is simulated. '+esc(BRAND)+'</p></aside>';
-  var e=EMPS[S.drawer.i],b=balances(e),p=pay(e),s=ATT[e.i];
-  var money=S.role==='admin'&&!S.mask;
-  return '<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-label="Employee profile"><div class="ch" style="margin-bottom:14px"><div class="who">'+av(e)+'<span><b style="font:600 1.1rem var(--font-head)">'+esc(e.name)+'</b><small>'+esc(e.title)+'</small></span></div><button class="ib" data-act="close" aria-label="Close">'+ico('x')+'</button></div>'+
-  '<p class="note">Fictional demonstration profile. Not a real JTG employee.</p>'+
-  '<div class="sec"><h3>Job</h3><dl class="dl"><dt>Employee ID</dt><dd class="num">'+e.id+'</dd><dt>Department</dt><dd>'+esc(e.dept)+'</dd><dt>Reports to</dt><dd>'+(HEAD[e.dept]===e.i?'Leadership (sample)':esc(EMPS[HEAD[e.dept]].name))+'</dd><dt>Joined</dt><dd class="num">'+fmt(e.joined)+' ('+tenure(e)+')</dd><dt>Work mode</dt><dd>'+esc(e.mode)+'</dd><dt>Location</dt><dd>'+e.loc+'</dd></dl></div>'+
-  '<div class="sec"><h3>Contact (fictional)</h3><dl class="dl"><dt>Email</dt><dd>'+e.email+'</dd><dt>Phone</dt><dd class="num">'+e.phone+'</dd></dl></div>'+
-  '<div class="sec"><h3>Compensation '+sim+'</h3><dl class="dl"><dt>Annual CTC</dt><dd class="num">'+(money?inr(e.ctc*100000):'Restricted')+'</dd><dt>Monthly gross</dt><dd class="num">'+(money?inr(p.g):'Restricted')+'</dd></dl></div>'+
-  '<div class="sec"><h3>Leave balance</h3><dl class="dl"><dt>Casual</dt><dd class="num">'+b.CL[1]+' of '+b.CL[0]+'</dd><dt>Sick</dt><dd class="num">'+b.SL[1]+' of '+b.SL[0]+'</dd><dt>Earned</dt><dd class="num">'+b.EL[1]+' of '+b.EL[0]+'</dd></dl></div>'+
-  '<div class="sec"><h3>Today & performance</h3><dl class="dl"><dt>Attendance</dt><dd>'+pill(ATTL[s],s==='L'?'warn':'good')+'</dd><dt>Rating</dt><dd class="num">'+e.rating+' / 5</dd><dt>Goal progress</dt><dd>'+prog(e.goal)+'</dd></dl></div></aside>';
+const insightSlides=[
+["A clearer view of your people. A smarter way to lead.","Bring workforce signals, team priorities and everyday HR actions together in one focused workspace."],
+["Turn people data into meaningful action.","Spot patterns, review progress and help managers make timely, informed decisions."],
+["Create a workplace where people can thrive.","Connect employee experience, performance conversations and clear communication."]
+];
+let insightIndex=0,insightTimer=null;
+function rotateInsight(){
+ const title=document.getElementById('insightTitle'),body=document.getElementById('insightText');
+ if(!title||!body)return;
+ insightIndex=(insightIndex+1)%insightSlides.length;
+ title.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(7px)'}],{duration:180,fill:'forwards'}).onfinish=()=>{
+ title.textContent=insightSlides[insightIndex][0];body.textContent=insightSlides[insightIndex][1];
+ title.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,fill:'both'});
+ body.animate([{opacity:.3},{opacity:1}],{duration:420,fill:'both'});
+ document.querySelectorAll('.banner-page').forEach((el,i)=>el.classList.toggle('active',i===insightIndex));
+ };
 }
-function render(){
-  var app=$('#app');
-  if(!S.role){app.innerHTML=loginHtml();return}
-  var r=ROLES[S.role],items=NAV.filter(function(n){return n[3].indexOf(S.role)>-1}),grp='',nav='';
-  items.forEach(function(n){if(n[4]!==grp){grp=n[4];nav+='<div class="grp">'+grp+'</div>'}
-    var c=n[0]==='leave'&&pending().length?'<span class="cnt">'+pending().length+'</span>':n[0]==='notifications'&&unread()?'<span class="cnt">'+unread()+'</span>':'';
-    nav+='<button data-act="nav" data-v="'+n[0]+'" class="'+(S.view===n[0]?'on':'')+'">'+ico(n[2])+'<span>'+n[1]+'</span>'+c+'</button>'});
-  var tab=(S.role==='employee'?['portal','attendance','leave','performance','notifications']:S.role==='manager'?['dashboard','employees','leave','attendance','notifications']:['dashboard','employees','recruitment','leave','notifications']);
-  var tb=tab.map(function(v){var n=NAV.filter(function(x){return x[0]===v})[0];return '<button data-act="nav" data-v="'+v+'" class="'+(S.view===v?'on':'')+'">'+ico(n[2])+'<span>'+n[1].split(' ')[0]+'</span></button>'}).join('');
-  var cur=NAV.filter(function(n){return n[0]===S.view})[0];
-  app.innerHTML='<div class="app"><aside class="rail'+(S.menu?' open':'')+'"><div class="brand"><span class="mark">S</span><span><b>SmartHR</b><small>Josh Technology Group</small></span></div><nav class="nav">'+nav+'</nav><div class="railfoot">Demonstration build. Employees, payroll and integrations are simulated.</div></aside>'+
-  (S.menu?'<div class="scrim" style="z-index:85" data-act="menu"></div>':'')+
-  '<div class="main"><header class="top"><div class="in"><button class="ib menu" data-act="menu" aria-label="Menu">'+ico('menu')+'</button><div class="title">'+esc(BRAND)+' <span class="hide-s">\u00B7 '+esc(cur[1])+'</span></div><div class="sp"></div><select class="sel" id="roleSel" aria-label="Switch demo role">'+Object.keys(ROLES).map(function(k){return '<option value="'+k+'"'+(k===S.role?' selected':'')+'>'+ROLES[k].label+'</option>'}).join('')+'</select><button class="ib" data-act="help" aria-label="Help">'+ico('help')+'</button><button class="ib" data-act="nav" data-v="notifications" aria-label="Notifications">'+ico('bell')+(unread()?'<span class="dot">'+unread()+'</span>':'')+'</button><button class="ib hide-s" data-act="theme" aria-label="Toggle theme">'+ico('moon')+'</button><button class="ib" data-act="logout" aria-label="Sign out">'+ico('out')+'</button></div></header><main class="wrap" id="page">'+V[S.view]()+'</main></div><nav class="tabbar" aria-label="Primary">'+tb+'</nav></div>'+drawerHtml();
-}
-function loginHtml(){
-  return '<div class="login"><div class="l"><div class="brand"><span class="mark" style="background:#f2fbfa;color:#0a3f45">S</span><span><b style="font-size:1.2rem">SmartHR</b><small style="color:#bfe3df">Josh Technology Group</small></span></div><h1>One HR record, from offer letter to payslip.</h1><p style="margin:0;color:#d4efec;max-width:46ch">Smart Human Resource Management Application for Josh Technology Group, Gurugram, Haryana.</p><ul style="padding-left:18px;margin:0"><li>Recruitment, attendance, payroll and core HR connected</li><li>Mobile-first employee self-service</li><li>Digital onboarding and smart notifications</li></ul></div>'+
-  '<div class="r"><div class="box"><h2 style="font-size:1.3rem">'+esc(BRAND)+'</h2><p class="muted" style="margin:0">Choose a demo role. No sign-in is required. All employees, payroll and integrations are simulated.</p>'+Object.keys(ROLES).map(function(k){var r=ROLES[k];return '<button class="rolebtn" data-act="login" data-r="'+k+'">'+av(EMPS[r.idx])+'<span><b>'+r.label+' \u00B7 '+r.name+'</b><small class="muted">'+r.desc+'</small></span></button>'}).join('')+'<p class="note">Fictional demonstration identities. Not verified employees of Josh Technology Group. No connection to JTG HRMS or Pod.ai.</p></div></div></div>';
-}
-function go(v){S.view=v;S.menu=false;S.drawer=null;S.help=false;render();window.scrollTo(0,0)}
-function setRole(r){S.role=r;S.view=r==='employee'?'portal':'dashboard';S.menu=false;S.drawer=null;S.help=false;render();window.scrollTo(0,0)}
+function startInsightRotation(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(insightTimer)clearInterval(insightTimer);insightTimer=setInterval(rotateInsight,6500)}
+const executiveBanner=document.querySelector('.executive-banner');
+if(executiveBanner){executiveBanner.addEventListener('mouseenter',()=>clearInterval(insightTimer));executiveBanner.addEventListener('mouseleave',startInsightRotation);startInsightRotation();document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInterval(insightTimer);else startInsightRotation()})}
 
-document.addEventListener('click',function(ev){
-  var t=ev.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,d=t.dataset;
-  if(a==='task')return;
-  if(a==='login')setRole(d.r);
-  else if(a==='logout'){S.role=null;render()}
-  else if(a==='nav')go(d.v);
-  else if(a==='menu'){S.menu=!S.menu;render()}
-  else if(a==='help'){S.help=true;render()}
-  else if(a==='close'){S.drawer=null;S.help=false;render()}
-  else if(a==='theme'){var r=document.documentElement,dk=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);r.setAttribute('data-theme',dk?'light':'dark')}
-  else if(a==='emp'){S.drawer={i:+d.i};render()}
-  else if(a==='notif'){var n=S.notifs.filter(function(x){return x.id===+d.id})[0];n.read=true;if(d.v==='notifications'){toast('Marked as read');render()}else go(d.v)}
-  else if(a==='readall'){S.notifs.forEach(function(n){n.read=true});render()}
-  else if(a==='lv'){var l=S.leaves.filter(function(x){return x.id===+d.id})[0];l.s=d.s;toast(EMPS[l.e].name+': '+d.s);render()}
-  else if(a==='mv'){var c=S.cands.filter(function(x){return x.id===+d.id})[0];c.st=Math.max(0,Math.min(3,c.st+(+d.d)));render()}
-  else if(a==='accept'){var c2=S.cands.filter(function(x){return x.id===+d.id})[0];var n2=1001+EMPS.length+S.onb.length+1+ (S.cands.filter(function(x){return x.emp}).length-S.onb.length);var id='JTG-EMP-'+(1020+S.cands.filter(function(x){return x.emp}).length+1);c2.st=4;c2.emp=id;c2.join='2027-01-18';S.onb.push({c:c2.id,done:TASKS.map(function(){return 0})});var ts='18-12-2026 '+pad(TODAY.getHours())+':'+pad(TODAY.getMinutes());S.log.unshift(['IT','Laptop and email request raised for '+c2.n+' (simulated)',ts],['Attendance','Shift and Gurugram office profile assigned (simulated)',ts],['Payroll','Draft salary structure created for '+id+' (simulated)',ts],['Core HR','Employee record '+id+' created for '+c2.n+' (simulated)',ts]);S.log=S.log.slice(0,8);toast('Offer accepted. Onboarding started for '+c2.n);render()}
-  else if(a==='chk'){var now=pad(TODAY.getHours())+':'+pad(TODAY.getMinutes());var tn=new Date();now=pad(tn.getHours())+':'+pad(tn.getMinutes());S.chk[d.k]=now;toast(d.k==='i'?'Checked in at '+now:'Checked out at '+now);render()}
-  else if(a==='ben'){S.ben[d.i]=!S.ben[d.i];toast(S.ben[d.i]?'Enrolled (sample)':'Opted out (sample)');render()}
-  else if(a==='mask'){S.mask=!S.mask;render()}
-});
-document.addEventListener('change',function(ev){
-  var t=ev.target;
-  if(t.id==='roleSel')setRole(t.value);
-  else if(t.id==='deptSel'){S.dept=t.value;$('#empTbl').innerHTML=empTable()}
-  else if(t.dataset&&t.dataset.act==='task'){var o=S.onb[+t.dataset.o];o.done[+t.dataset.t]=t.checked?1:0;render()}
-});
-document.addEventListener('input',function(ev){if(ev.target.id==='q'){S.q=ev.target.value;$('#empTbl').innerHTML=empTable()}});
-document.addEventListener('submit',function(ev){
-  if(ev.target.id!=='leaveForm')return;ev.preventDefault();
-  var f=$('#lf').value,to=$('#lto').value;if(!f||!to||to<f){toast('Check the dates');return}
-  var days=Math.round((new Date(to)-new Date(f))/86400000)+1;
-  S.leaves.push({id:S.leaves.length+1,e:me().i,t:$('#lt').value,f:f,to:to,d:days,s:'Pending',r:$('#lr').value||'Not specified'});
-  toast('Leave request submitted to your manager');render()});
-document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&(S.drawer||S.help||S.menu)){S.drawer=null;S.help=false;S.menu=false;render()}});
-render();
-})();
-</script>
 
-</body></html>
+const smartHRAccounts = {
+ "olivia.bennett@smarthr.demo": {password:"SmartHR@HR26",name:"Olivia Bennett",role:"HR Admin",initials:"OB"},
+ "ethan.brooks@smarthr.demo": {password:"SmartHR@MG26",name:"Ethan Brooks",role:"Manager",initials:"EB"},
+ "isabella.reed@smarthr.demo": {password:"SmartHR@EM26",name:"Isabella Reed",role:"Employee",initials:"IR"},
+ "noah.carter@smarthr.demo": {password:"SmartHR@RC26",name:"Noah Carter",role:"Recruiter",initials:"NC"}
+};
+function fillDemo(email,password){document.getElementById('authEmail').value=email;document.getElementById('authPassword').value=password;document.getElementById('authError').style.display='none'}
+function loginSmartHR(email,password){
+ const account=smartHRAccounts[email.trim().toLowerCase()];
+ if(!account||account.password!==password){document.getElementById('authError').style.display='block';return}
+ document.getElementById('authError').style.display='none';
+ document.getElementById('authGate').style.display='none';
+ document.getElementById('appShell').classList.add('authenticated');
+ document.getElementById('signedName').textContent=account.name;
+ document.getElementById('signedRole').textContent=account.role;
+ document.getElementById('signedAvatar').textContent=account.initials;
+ document.querySelectorAll('.nav button').forEach(b=>b.style.display='');
+ // Restrict the visible navigation in this demonstration by role.
+ const hiddenByRole={
+  "Manager":["payroll","recruitment","settings","uxflow"],
+  "Employee":["employees","payroll","performance","recruitment","reports","settings","uxflow"],
+  "Recruiter":["attendance","leave","payroll","performance","settings","uxflow"]
+ };
+ (hiddenByRole[account.role]||[]).forEach(id=>{
+  const btn=document.querySelector('.nav button[data-page="'+id+'"]');if(btn)btn.style.display='none';
+ });
+ const defaultPage=account.role==="Employee"?"overview":account.role==="Recruiter"?"recruitment":"overview";
+ showPage(defaultPage);
+ if(typeof notify==="function")notify("Welcome, "+account.name+". Signed in as "+account.role+".");
+}
+document.getElementById('authForm').addEventListener('submit',function(e){e.preventDefault();loginSmartHR(document.getElementById('authEmail').value,document.getElementById('authPassword').value)});
+function logoutSmartHR(){
+ document.getElementById('appShell').classList.remove('authenticated');
+ document.getElementById('authGate').style.display='grid';
+ document.getElementById('authPassword').value='';
+ document.getElementById('authEmail').value='';
+}
+
+</script></body></html>
